@@ -33,7 +33,7 @@ const TEAL := Color("0ea2b2")
 const OLIVE := Color("b2b00e")
 
 # --- Tata letak acuan 1600x1200 (UI SHOP.png) ---
-const PANEL_RECT := Rect2(65, 68, 940, 1082)
+const PANEL_RECT := Rect2(65, 57, 940, 1093)
 const BANNER_RECT := Rect2(121, 115, 838, 99)
 const CHAR_RECT := Rect2(121, 258, 279, 419)
 

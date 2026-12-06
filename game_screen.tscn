@@ -290,12 +290,12 @@ texture = ExtResource("4_165gv")
 expand_mode = 1
 
 [node name="ScoreBox" type="Panel" parent="ScorePanel" unique_id=2091721083]
+visible = false
 layout_mode = 0
 offset_left = 45.0
 offset_top = 52.0
 offset_right = 285.0
 offset_bottom = 101.0
-visible = false
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_10lt4")
 
@@ -373,8 +373,9 @@ offset_top = 36.0
 offset_right = 553.0
 offset_bottom = 104.0
 theme_override_colors/font_color = Color(0.7882353, 0.5411765, 0.5411765, 1)
-theme_override_fonts/font = ExtResource("8_v1o7k")
+theme_override_fonts/font = ExtResource("5_rcguu")
 theme_override_font_sizes/font_size = 27
+text = "Pilih Angka"
 vertical_alignment = 1
 clip_text = true
 
