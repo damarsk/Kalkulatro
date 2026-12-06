@@ -28,6 +28,22 @@ const POLARITY_LABEL := {
 	PERMANENT: "PERMANEN",
 }
 
+## Ikon item: dipakai kartu shop dan slot item di layar permainan.
+## Satu tempat saja supaya ikon tidak berbeda antar layar.
+const ICON_TEX := {
+	"combine_card": preload("res://assets/brkn-calc.png"),
+	"minus_op_item": preload("res://assets/dagger.png"),
+	"div_op_item": preload("res://assets/brkn-calc.png"),
+	"digit_dagger": preload("res://assets/dagger.png"),
+	"iron_shield": preload("res://assets/shield.png"),
+	"bitter_coffee": preload("res://assets/coffee.png"),
+	"fresh_shuffle": preload("res://assets/hands.png"),
+	"odd_item": preload("res://assets/voucher.png"),
+	"even_item": preload("res://assets/atm.png"),
+	"prime_number_item": preload("res://assets/statue.png"),
+	"fibonacci_sequence_item": preload("res://assets/1up_logo.png"),
+}
+
 
 ## Semua item yang ada di game. "effect" dicocokkan di _apply_effect().
 static func catalog() -> Array:
@@ -36,7 +52,7 @@ static func catalog() -> Array:
 	# ----- Combine Card: item utama, bisa ditumpuk sebanyak yang kamu mau -----
 	list.append({
 		"id": "combine_card",
-		"name": "Combine Card",
+		"name": "Broken Calc",
 		"polarity": UTILITY,
 		"price": 8,
 		"price_growth": 0,
@@ -77,7 +93,7 @@ static func catalog() -> Array:
 	# ----- Buff musuh (risk/reward) -----
 	list.append({
 		"id": "iron_shield",
-		"name": "Perisai Baja",
+		"name": "Unpolished Shield",
 		"polarity": BUFF_ENEMY,
 		"price": 5,
 		"desc": "Target ronde +30%, tapi kamu dapat +3 koin dan +1 kesempatan main.",
@@ -90,7 +106,7 @@ static func catalog() -> Array:
 	# ----- Buff pemain -----
 	list.append({
 		"id": "bitter_coffee",
-		"name": "Kopi Pahit",
+		"name": "Wet Coffee Ground",
 		"polarity": BUFF_SELF,
 		"price": 6,
 		"desc": "+1 kesempatan main di ronde ini.",
@@ -99,7 +115,7 @@ static func catalog() -> Array:
 	})
 	list.append({
 		"id": "fresh_shuffle",
-		"name": "Kocok Tangan",
+		"name": "Sleight of Hands",
 		"polarity": BUFF_SELF,
 		"price": 4,
 		"desc": "Ganti semua kartu di tangan dengan kartu baru dari deck (gratis).",
@@ -107,7 +123,7 @@ static func catalog() -> Array:
 	})
 	list.append({
 		"id": "odd_item",
-		"name": "Odd",
+		"name": "Oddity",
 		"polarity": PERMANENT,
 		"permanent": true,
 		"price": 10,
@@ -115,7 +131,7 @@ static func catalog() -> Array:
 	})
 	list.append({
 		"id": "even_item",
-		"name": "Even",
+		"name": "Evenly Shaped Statue",
 		"polarity": PERMANENT,
 		"permanent": true,
 		"price": 10,
@@ -123,7 +139,7 @@ static func catalog() -> Array:
 	})
 	list.append({
 		"id": "prime_number_item",
-		"name": "Prime Number",
+		"name": "Prime Minister Statue",
 		"polarity": PERMANENT,
 		"permanent": true,
 		"price": 14,
@@ -191,6 +207,13 @@ static func item_name(id: String) -> String:
 static func polarity_label(id: String) -> String:
 	var d := get_def(id)
 	return String(POLARITY_LABEL.get(d.get("polarity", UTILITY), "UTIL"))
+
+
+## Ikon item; null kalau item belum punya ikon di ICON_TEX.
+static func item_icon(id: String) -> Texture2D:
+	if ICON_TEX.has(id):
+		return ICON_TEX[id] as Texture2D
+	return null
 
 
 ## Pakai 1 item milik pemain. Item langsung habis kalau efeknya berhasil.

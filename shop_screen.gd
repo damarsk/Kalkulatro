@@ -51,6 +51,8 @@ const ITEM_X := [95.0, 276.0, 457.0, 638.0, 819.0]
 const ITEM_Y := 750.0
 const ITEM_W := 164.0
 const ITEM_H := 265.0
+const ITEM_BAR_Y := 225.0     # posisi bar harga di kartu item (dari atas kartu)
+const ICON_CHIP_W := 44.0     # ukuran chip ikon item di pojok kanan atas
 
 const REFRESH_RECT := Rect2(118, 1053, 356, 70)
 const DECK_RECT := Rect2(496, 1053, 200, 70)
@@ -107,6 +109,7 @@ func _gui_input(event: InputEvent) -> void:
 		accept_event()
 		if not bool(hit["enabled"]):
 			return
+		Sfx.play_click()   # region di sini digambar manual, jadi bukan BaseButton
 		match String(hit["type"]):
 			"buy":
 				buy_requested.emit(int(hit["index"]))
@@ -242,11 +245,20 @@ func _draw_items() -> void:
 		var tw := rect.size.x - 24
 		var ty := rect.position.y + 27
 
-		var title_lines := _wrap_lines(String(it.get("title", "")), FONT_BOLD, 16, tw)
+		# Ikon item di pojok kanan atas: judul dirapatkan supaya tidak bertabrakan.
+		var icon := it.get("icon") as Texture2D
+		var title_w := (tw - ICON_CHIP_W - 2.0) if icon != null else tw
+		var title_lines := _wrap_lines(String(it.get("title", "")), FONT_BOLD, 16, title_w)
 		for line in title_lines:
 			draw_string(FONT_BOLD, Vector2(tx, ty), line,
 				HORIZONTAL_ALIGNMENT_LEFT, -1, 16, WHITE)
 			ty += 19
+
+		if icon != null:
+			var chip := Rect2(rect.position.x + rect.size.x - 12.0 - ICON_CHIP_W,
+				rect.position.y + 11.0, ICON_CHIP_W, ICON_CHIP_W)
+			_rr(chip, Color(1, 1, 1, 0.16), 10)
+			draw_texture_rect(icon, _fit_rect(icon.get_size(), chip.grow(-4.0)), false)
 
 		var tag := String(it.get("tag", ""))
 		if tag != "":
@@ -255,14 +267,18 @@ func _draw_items() -> void:
 			ty += 18
 
 		var desc_lines := _wrap_lines(String(it.get("desc", "")), FONT_REG, 12, tw)
-		var max_lines := 9
+		# Deskripsi mengisi sisa ruang sampai bar harga (bukan jumlah baris tetap),
+		# supaya judul yang panjang tidak menabrak harganya.
+		var bar_top := rect.position.y + ITEM_BAR_Y
+		var max_lines := maxi(1, int((bar_top - 6.0 - (ty + 6.0)) / 14.0))
 		for li in mini(desc_lines.size(), max_lines):
 			draw_string(FONT_REG, Vector2(tx, ty + 6), desc_lines[li],
 				HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(1, 1, 1, 0.92))
 			ty += 14
 
 		var sold := bool(it.get("sold", false))
-		var bar := Rect2(rect.position.x + 18, rect.position.y + 225, rect.size.x - 36, 20)
+		var bar := Rect2(rect.position.x + 18, rect.position.y + ITEM_BAR_Y,
+			rect.size.x - 36, 20)
 		_draw_price_bar(bar, it, 14)
 		if sold:
 			_rr(rect, Color(0, 0, 0, 0.48), 16)
@@ -388,6 +404,16 @@ func _wrap_lines(text: String, font: Font, font_size: int, max_width: float) -> 
 	if cur != "":
 		out.append(cur)
 	return out
+
+
+## Skalakan gambar supaya muat (fit) di dalam kotak tanpa gepeng -
+## rasio ikon item berbeda-beda (statue 291x600, shield 554x554, dst).
+func _fit_rect(src: Vector2, box: Rect2) -> Rect2:
+	if src.x <= 0.0 or src.y <= 0.0:
+		return box
+	var s := minf(box.size.x / src.x, box.size.y / src.y)
+	var fitted := src * s
+	return Rect2(box.position + (box.size - fitted) * 0.5, fitted)
 
 
 func _rr(rect: Rect2, color: Color, radius: int) -> void:

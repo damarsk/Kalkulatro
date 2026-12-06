@@ -31,7 +31,7 @@ const GUIDE_SCREEN_SCENE := preload("res://guide_screen.tscn")
 @export var stage_multipliers: Array[float] = [0.6, 0.75, 0.88, 1.0]
 @export var last_boss_target := 250
 @export var target_scale := 1.0
-@export var boss_names: Array[String] = ["FEMBOY AKUNTANSI", "DOM MOMMY TEACHER", "FLAT EARTHER", "RECTANGLE"]
+@export var boss_names: Array[String] = ["ROWAN", "LINDA", "MR DOOFUS", "MR RECTANGLE"]
 
 @export_group("Hadiah & Bonus")
 @export var coins_npc := 6
@@ -583,6 +583,7 @@ func _item_model(o: Dictionary, index: int, id: String) -> Dictionary:
 	var desc := ""
 	var tag := ""
 	var owned := false
+	var icon: Texture2D = null
 	match String(o["kind"]):
 		"hand":
 			title = "Slot Tangan"
@@ -597,6 +598,7 @@ func _item_model(o: Dictionary, index: int, id: String) -> Dictionary:
 			desc = String(Items.get_def(id).get("desc", ""))
 			tag = "PERMANEN" if Items.is_permanent(id) else "1× PAKAI"
 			owned = Items.is_permanent(id) and gs.has_permanent_item(id)
+			icon = Items.item_icon(id)
 	var price := int(o.get("price", 0))
 	var disabled := bool(o.get("sold", false)) or owned or gs.coins < price
 	if String(o["kind"]) == "hand" and gs.hand_size >= max_hand_size:
@@ -606,6 +608,7 @@ func _item_model(o: Dictionary, index: int, id: String) -> Dictionary:
 		"title": title,
 		"desc": desc,
 		"tag": tag,
+		"icon": icon,
 		"price": price,
 		"sold": bool(o.get("sold", false)),
 		"owned": owned,

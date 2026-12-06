@@ -3,20 +3,6 @@ class_name PermanentSlot
 ## Slot item permanen (4 buah). Semua bagian tampilan adalah node di
 ## permanent_slot.tscn, jadi posisi/ukuran bisa diatur di 2D Layout.
 
-const ICON_TEX := {
-	"combine_card": preload("res://assets/hands.png"),
-	"minus_op_item": preload("res://assets/dagger.png"),
-	"div_op_item": preload("res://assets/brkn-calc.png"),
-	"digit_dagger": preload("res://assets/dagger.png"),
-	"iron_shield": preload("res://assets/shield.png"),
-	"bitter_coffee": preload("res://assets/coffee.png"),
-	"fresh_shuffle": preload("res://assets/hands.png"),
-	"odd_item": preload("res://assets/voucher.png"),
-	"even_item": preload("res://assets/voucher.png"),
-	"prime_number_item": preload("res://assets/1up_logo.png"),
-	"fibonacci_sequence_item": preload("res://assets/1up_logo.png"),
-}
-
 @onready var icon: TextureRect = %Icon
 @onready var item_name: Label = %ItemName
 @onready var item_desc: Label = %ItemDesc
@@ -40,7 +26,7 @@ func set_item(id: String) -> void:
 		item_desc.text = ""
 		return
 
-	icon.texture = ICON_TEX.get(id, null)
+	icon.texture = Items.item_icon(id)
 	item_name.text = Items.item_name(id)
 	item_desc.text = String(Items.get_def(id).get("desc", ""))
 	_fit_name()

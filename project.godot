@@ -15,6 +15,10 @@ run/main_scene="uid://b0liyyvnsuwso"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+Sfx="*res://sfx.gd"
+
 [display]
 
 window/size/viewport_width=1600

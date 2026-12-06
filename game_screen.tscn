@@ -2,17 +2,16 @@
 
 [ext_resource type="Script" uid="uid://djuxjf4bkpwm5" path="res://game_screen.gd" id="1_f2vas"]
 [ext_resource type="Texture2D" uid="uid://dk8ajd6rg555r" path="res://assets/Kolom boss.png" id="2_7iogq"]
-[ext_resource type="Texture2D" uid="uid://cpeaocha74v12" path="res://assets/shop-keeper.png" id="3_62yp8"]
 [ext_resource type="Texture2D" uid="uid://c0q6gbs10blq4" path="res://assets/Kolom skor.png" id="4_165gv"]
 [ext_resource type="FontFile" uid="uid://vgrtleyo0jmx" path="res://assets/fonts/ApexMk3-Medium.otf" id="5_rcguu"]
 [ext_resource type="FontFile" uid="uid://hro4rfqulaww" path="res://assets/fonts/Poppins-Bold.ttf" id="6_ludt0"]
 [ext_resource type="Texture2D" uid="uid://dtov5u7x843xm" path="res://assets/Kolom Input.png" id="7_wxa0m"]
 [ext_resource type="FontFile" uid="uid://t1akhg1r0xad" path="res://assets/fonts/Poppins-Regular.ttf" id="8_v1o7k"]
 [ext_resource type="Texture2D" uid="uid://fadbhkl53gwo" path="res://assets/Kolom koin.png" id="9_e14us"]
-[ext_resource type="Texture2D" uid="uid://bevic51x7dvuk" path="res://assets/Coin.png" id="10_prei6"]
+[ext_resource type="Texture2D" uid="uid://bcdaue0vpycoa" path="res://assets/Coin.png" id="10_prei6"]
 [ext_resource type="Script" uid="uid://d205541iosfqx" path="res://glyph.gd" id="11_oivf4"]
 [ext_resource type="PackedScene" path="res://permanent_slot.tscn" id="12_7x8mr"]
-[ext_resource type="PackedScene" path="res://use_slot.tscn" id="14_rab0f"]
+[ext_resource type="PackedScene" uid="uid://bmctlgkabstnr" path="res://use_slot.tscn" id="14_rab0f"]
 [ext_resource type="Texture2D" uid="uid://baldy6h4rheyg" path="res://assets/Kesempatan main.png" id="16_6ub7n"]
 [ext_resource type="PackedScene" path="res://operator_button.tscn" id="17_v3iuf"]
 [ext_resource type="Texture2D" uid="uid://dods13srcppfe" path="res://assets/Kurang.png" id="20_4cps6"]
@@ -23,9 +22,12 @@
 [ext_resource type="Texture2D" uid="uid://cwdrvyinlvbt" path="res://assets/KOLOM info boss (kanan bawah).png" id="25_whh00"]
 [ext_resource type="Texture2D" uid="uid://buc3jn48vuw66" path="res://assets/Alert.png" id="26_wc4hy"]
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_epp8g"]
+load_path = "res://.godot/imported/shop-keeper.png-8f1fcfa1a1e9685e40a532931ea9ba58.ctex"
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_anmyr"]
-atlas = ExtResource("3_62yp8")
-region = Rect2(226, 364, 751, 1195)
+atlas = SubResource("CompressedTexture2D_epp8g")
+region = Rect2(226, 364, 751, 777.2478)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_10lt4"]
 bg_color = Color(0.07450981, 0.101960786, 0.08627451, 1)
@@ -271,10 +273,10 @@ expand_mode = 1
 
 [node name="Character" type="TextureRect" parent="." unique_id=1808286755]
 layout_mode = 0
-offset_left = 298.0
-offset_top = 140.0
-offset_right = 738.0
-offset_bottom = 840.0
+offset_left = 318.0
+offset_top = 228.0
+offset_right = 773.0
+offset_bottom = 707.0
 mouse_filter = 2
 texture = SubResource("AtlasTexture_anmyr")
 expand_mode = 1
@@ -723,44 +725,6 @@ text = "3"
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="Operators" type="Control" parent="." unique_id=1826987682]
-unique_name_in_owner = true
-anchors_preset = 0
-offset_right = 1600.0
-offset_bottom = 1200.0
-mouse_filter = 2
-
-[node name="Op1" parent="Operators" unique_id=49119588 instance=ExtResource("17_v3iuf")]
-layout_mode = 0
-offset_left = 194.0
-offset_top = 859.0
-offset_right = 329.0
-offset_bottom = 925.0
-
-[node name="Op2" parent="Operators" unique_id=1095321536 instance=ExtResource("17_v3iuf")]
-layout_mode = 0
-offset_left = 359.0
-offset_top = 859.0
-offset_right = 494.0
-offset_bottom = 925.0
-texture_normal = ExtResource("20_4cps6")
-
-[node name="Op3" parent="Operators" unique_id=2037163385 instance=ExtResource("17_v3iuf")]
-layout_mode = 0
-offset_left = 524.0
-offset_top = 859.0
-offset_right = 659.0
-offset_bottom = 925.0
-texture_normal = ExtResource("21_wmnq4")
-
-[node name="Op4" parent="Operators" unique_id=195085242 instance=ExtResource("17_v3iuf")]
-layout_mode = 0
-offset_left = 688.0
-offset_top = 859.0
-offset_right = 823.0
-offset_bottom = 925.0
-texture_normal = ExtResource("22_q3dw4")
-
 [node name="RerollButton" type="TextureButton" parent="." unique_id=1701216888]
 unique_name_in_owner = true
 layout_mode = 0
@@ -1098,3 +1062,41 @@ theme_override_font_sizes/font_size = 18
 text = "Klik tombol pause untuk lanjut"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Operators" type="Control" parent="." unique_id=814040551]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_right = 1600.0
+offset_bottom = 1200.0
+mouse_filter = 2
+
+[node name="Op1" parent="Operators" unique_id=1511967920 instance=ExtResource("17_v3iuf")]
+layout_mode = 0
+offset_left = 194.0
+offset_top = 859.0
+offset_right = 329.0
+offset_bottom = 925.0
+
+[node name="Op2" parent="Operators" unique_id=1104193521 instance=ExtResource("17_v3iuf")]
+layout_mode = 0
+offset_left = 359.0
+offset_top = 859.0
+offset_right = 494.0
+offset_bottom = 925.0
+texture_normal = ExtResource("20_4cps6")
+
+[node name="Op3" parent="Operators" unique_id=389932699 instance=ExtResource("17_v3iuf")]
+layout_mode = 0
+offset_left = 524.0
+offset_top = 859.0
+offset_right = 659.0
+offset_bottom = 925.0
+texture_normal = ExtResource("21_wmnq4")
+
+[node name="Op4" parent="Operators" unique_id=302187276 instance=ExtResource("17_v3iuf")]
+layout_mode = 0
+offset_left = 688.0
+offset_top = 859.0
+offset_right = 823.0
+offset_bottom = 925.0
+texture_normal = ExtResource("22_q3dw4")
