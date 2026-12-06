@@ -1,0 +1,142 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://permanent_slot.gd" id="1_kq3so"]
+[ext_resource type="Texture2D" path="res://assets/Item permanen kolom.png" id="2_mj5xs"]
+[ext_resource type="FontFile" path="res://assets/fonts/ApexMk3-Medium.otf" id="3_qlbjo"]
+[ext_resource type="FontFile" path="res://assets/fonts/Poppins-SemiBold.ttf" id="4_a55fk"]
+[ext_resource type="FontFile" path="res://assets/fonts/Poppins-Regular.ttf" id="5_c58mi"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_66rwg"]
+bg_color = Color(0, 0, 0, 0.38)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jhw1h"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g3dc1"]
+bg_color = Color(0.76862746, 0, 0.078431375, 1)
+corner_radius_top_left = 11
+corner_radius_top_right = 11
+corner_radius_bottom_right = 11
+corner_radius_bottom_left = 11
+
+[node name="PermanentSlot" type="Control" unique_id=1861860612]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 200.0
+offset_bottom = 100.0
+mouse_filter = 2
+script = ExtResource("1_kq3so")
+
+[node name="Card" type="TextureRect" parent="." unique_id=406828804]
+layout_mode = 0
+offset_right = 200.0
+offset_bottom = 100.0
+mouse_filter = 2
+texture = ExtResource("2_mj5xs")
+expand_mode = 1
+
+[node name="EmptyPanel" type="Panel" parent="." unique_id=1922542170]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 200.0
+offset_bottom = 100.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_66rwg")
+
+[node name="EmptyLabel" type="Label" parent="." unique_id=2055356531]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 38.0
+offset_right = 200.0
+offset_bottom = 62.0
+theme_override_fonts/font = ExtResource("3_qlbjo")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "KOSONG"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ReadyGroup" type="Control" parent="." unique_id=1023249328]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 0
+offset_right = 200.0
+offset_bottom = 100.0
+mouse_filter = 2
+
+[node name="IconBox" type="Panel" parent="ReadyGroup" unique_id=1097740525]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 12.0
+offset_right = 65.0
+offset_bottom = 62.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_jhw1h")
+
+[node name="Icon" type="TextureRect" parent="ReadyGroup" unique_id=1191027051]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 21.0
+offset_top = 18.0
+offset_right = 59.0
+offset_bottom = 56.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ItemName" type="Label" parent="ReadyGroup" unique_id=450274700]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 75.0
+offset_top = 22.0
+offset_right = 190.0
+offset_bottom = 45.0
+theme_override_fonts/font = ExtResource("4_a55fk")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+vertical_alignment = 1
+clip_text = true
+
+[node name="ItemDesc" type="Label" parent="ReadyGroup" unique_id=502115102]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 75.0
+offset_top = 42.0
+offset_right = 190.0
+offset_bottom = 76.0
+theme_override_fonts/font = ExtResource("5_c58mi")
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+autowrap_mode = 3
+clip_text = true
+max_lines_visible = 2
+
+[node name="ActivePill" type="Panel" parent="ReadyGroup" unique_id=560893647]
+layout_mode = 0
+offset_left = 39.0
+offset_top = 65.0
+offset_right = 159.0
+offset_bottom = 87.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g3dc1")
+
+[node name="ActiveLabel" type="Label" parent="ReadyGroup" unique_id=1772367306]
+layout_mode = 0
+offset_left = 39.0
+offset_top = 65.0
+offset_right = 159.0
+offset_bottom = 88.0
+theme_override_fonts/font = ExtResource("3_qlbjo")
+theme_override_font_sizes/font_size = 9
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "AKTIF"
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,0 +1,1099 @@
+[gd_scene format=3 uid="uid://c4h1s8r2c10hj"]
+
+[ext_resource type="Script" uid="uid://djuxjf4bkpwm5" path="res://game_screen.gd" id="1_f2vas"]
+[ext_resource type="Texture2D" uid="uid://dk8ajd6rg555r" path="res://assets/Kolom boss.png" id="2_7iogq"]
+[ext_resource type="Texture2D" uid="uid://cpeaocha74v12" path="res://assets/shop-keeper.png" id="3_62yp8"]
+[ext_resource type="Texture2D" uid="uid://c0q6gbs10blq4" path="res://assets/Kolom skor.png" id="4_165gv"]
+[ext_resource type="FontFile" uid="uid://vgrtleyo0jmx" path="res://assets/fonts/ApexMk3-Medium.otf" id="5_rcguu"]
+[ext_resource type="FontFile" uid="uid://hro4rfqulaww" path="res://assets/fonts/Poppins-Bold.ttf" id="6_ludt0"]
+[ext_resource type="Texture2D" uid="uid://dtov5u7x843xm" path="res://assets/Kolom Input.png" id="7_wxa0m"]
+[ext_resource type="FontFile" uid="uid://t1akhg1r0xad" path="res://assets/fonts/Poppins-Regular.ttf" id="8_v1o7k"]
+[ext_resource type="Texture2D" uid="uid://fadbhkl53gwo" path="res://assets/Kolom koin.png" id="9_e14us"]
+[ext_resource type="Texture2D" uid="uid://bevic51x7dvuk" path="res://assets/Coin.png" id="10_prei6"]
+[ext_resource type="Script" uid="uid://d205541iosfqx" path="res://glyph.gd" id="11_oivf4"]
+[ext_resource type="PackedScene" path="res://permanent_slot.tscn" id="12_7x8mr"]
+[ext_resource type="PackedScene" path="res://use_slot.tscn" id="14_rab0f"]
+[ext_resource type="Texture2D" uid="uid://baldy6h4rheyg" path="res://assets/Kesempatan main.png" id="16_6ub7n"]
+[ext_resource type="PackedScene" path="res://operator_button.tscn" id="17_v3iuf"]
+[ext_resource type="Texture2D" uid="uid://dods13srcppfe" path="res://assets/Kurang.png" id="20_4cps6"]
+[ext_resource type="Texture2D" uid="uid://1vffn6ovnkm3" path="res://assets/Plus.png" id="21_wmnq4"]
+[ext_resource type="Texture2D" uid="uid://bkct0tnh82p8o" path="res://assets/Kali.png" id="22_q3dw4"]
+[ext_resource type="Texture2D" uid="uid://bp0ch774lywdg" path="res://assets/Ganti angka.png" id="23_h5wff"]
+[ext_resource type="Texture2D" uid="uid://bpwuu7cxnb7oc" path="res://assets/Mulai hitung.png" id="24_iapyc"]
+[ext_resource type="Texture2D" uid="uid://cwdrvyinlvbt" path="res://assets/KOLOM info boss (kanan bawah).png" id="25_whh00"]
+[ext_resource type="Texture2D" uid="uid://buc3jn48vuw66" path="res://assets/Alert.png" id="26_wc4hy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_anmyr"]
+atlas = ExtResource("3_62yp8")
+region = Rect2(226, 364, 751, 1195)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_10lt4"]
+bg_color = Color(0.07450981, 0.101960786, 0.08627451, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6qrb7"]
+bg_color = Color(0, 0, 0, 0.28)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_00ylm"]
+bg_color = Color(0.69803923, 0.05490196, 0.06666667, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r22nv"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_frll7"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vfyor"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tqaam"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3ngba"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_46mwv"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8ofpg"]
+bg_color = Color(0, 0, 0, 0.07)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l81kw"]
+bg_color = Color(0, 0, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qx4ew"]
+bg_color = Color(0, 0, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_deqwv"]
+bg_color = Color(0, 0, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v424v"]
+bg_color = Color(0, 0, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tv0lm"]
+bg_color = Color(0, 0, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_insni"]
+bg_color = Color(0, 0, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rugat"]
+bg_color = Color(0, 0, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5evij"]
+bg_color = Color(0, 0, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wvcww"]
+bg_color = Color(0, 0, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w1lcm"]
+bg_color = Color(0, 0, 0, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h2ar7"]
+atlas = ExtResource("16_6ub7n")
+region = Rect2(0, 0, 440, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_scubb"]
+atlas = ExtResource("16_6ub7n")
+region = Rect2(0, 82, 440, 71)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1kg0e"]
+bg_color = Color(1, 1, 1, 0.1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1c7k0"]
+bg_color = Color(1, 1, 1, 0.2)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lmqq6"]
+bg_color = Color(0, 0, 0, 0.35)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ir2q4"]
+bg_color = Color(0.69803923, 0.05490196, 0.06666667, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w66pt"]
+bg_color = Color(1, 1, 1, 0.1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dyu4m"]
+bg_color = Color(1, 1, 1, 0.2)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_00d5k"]
+bg_color = Color(0, 0, 0, 0.35)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8ujpb"]
+bg_color = Color(0.05490196, 0.63529414, 0.69803923, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1paed"]
+bg_color = Color(0, 0, 0, 0.28)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.16470589, 0.4, 0.40392157, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pyxiw"]
+bg_color = Color(0.07058824, 0.23529412, 0.23921569, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rrdfm"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.16470589, 0.4, 0.40392157, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w53a1"]
+bg_color = Color(0.36078432, 0, 0, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 1, 1, 0.85)
+corner_radius_top_left = 26
+corner_radius_top_right = 26
+corner_radius_bottom_right = 26
+corner_radius_bottom_left = 26
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_soal7"]
+bg_color = Color(0.47843137, 0.03137255, 0.03137255, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 1, 1, 0.85)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+
+[node name="GameScreen" type="Control" unique_id=20998602]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1600.0
+offset_bottom = 1200.0
+script = ExtResource("1_f2vas")
+
+[node name="Background" type="ColorRect" parent="." unique_id=50279690]
+layout_mode = 0
+offset_right = 1600.0
+offset_bottom = 1200.0
+color = Color(0.07450981, 0.101960786, 0.08627451, 1)
+
+[node name="LeftPanel" type="TextureRect" parent="." unique_id=1230272863]
+layout_mode = 0
+offset_left = 93.0
+offset_top = 48.0
+offset_right = 943.0
+offset_bottom = 827.0
+mouse_filter = 2
+texture = ExtResource("2_7iogq")
+expand_mode = 1
+
+[node name="Character" type="TextureRect" parent="." unique_id=1808286755]
+layout_mode = 0
+offset_left = 298.0
+offset_top = 140.0
+offset_right = 738.0
+offset_bottom = 840.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_anmyr")
+expand_mode = 1
+
+[node name="ScorePanel" type="TextureRect" parent="." unique_id=2124842704]
+layout_mode = 0
+offset_left = 173.0
+offset_top = 89.0
+offset_right = 863.0
+offset_bottom = 224.0
+mouse_filter = 2
+texture = ExtResource("4_165gv")
+expand_mode = 1
+
+[node name="ScoreBox" type="Panel" parent="ScorePanel" unique_id=2091721083]
+layout_mode = 0
+offset_left = 45.0
+offset_top = 52.0
+offset_right = 285.0
+offset_bottom = 101.0
+visible = false
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_10lt4")
+
+[node name="ScoreValue" type="Label" parent="ScorePanel" unique_id=1265980257]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 55.0
+offset_top = 52.0
+offset_right = 251.0
+offset_bottom = 101.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("5_rcguu")
+theme_override_font_sizes/font_size = 21
+text = "0"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="BossPill" type="Label" parent="ScorePanel" unique_id=1242732873]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 420.0
+offset_top = 14.0
+offset_right = 498.0
+offset_bottom = 42.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("5_rcguu")
+theme_override_font_sizes/font_size = 15
+text = "Boss I"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BossName" type="Label" parent="ScorePanel" unique_id=1075686750]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 511.0
+offset_top = 14.0
+offset_right = 682.0
+offset_bottom = 42.0
+theme_override_colors/font_color = Color(0.69803923, 0.05490196, 0.06666667, 1)
+theme_override_fonts/font = ExtResource("5_rcguu")
+theme_override_font_sizes/font_size = 13
+text = "FEMBOY AKUNTANSI"
+vertical_alignment = 1
+clip_text = true
+
+[node name="TargetValue" type="Label" parent="ScorePanel" unique_id=848233323]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 552.0
+offset_top = 57.0
+offset_right = 626.0
+offset_bottom = 96.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("5_rcguu")
+theme_override_font_sizes/font_size = 24
+text = "33"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="InputPanel" type="TextureRect" parent="." unique_id=1554897872]
+layout_mode = 0
+offset_left = 172.0
+offset_top = 654.0
+offset_right = 862.0
+offset_bottom = 789.0
+mouse_filter = 2
+texture = ExtResource("7_wxa0m")
+expand_mode = 1
+
+[node name="Expression" type="Label" parent="InputPanel" unique_id=1720528426]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 63.0
+offset_top = 36.0
+offset_right = 553.0
+offset_bottom = 104.0
+theme_override_colors/font_color = Color(0.7882353, 0.5411765, 0.5411765, 1)
+theme_override_fonts/font = ExtResource("8_v1o7k")
+theme_override_font_sizes/font_size = 27
+vertical_alignment = 1
+clip_text = true
+
+[node name="PreviewValue" type="Label" parent="InputPanel" unique_id=1901487653]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 558.0
+offset_top = 36.0
+offset_right = 657.0
+offset_bottom = 100.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("5_rcguu")
+theme_override_font_sizes/font_size = 32
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RightShadow" type="Panel" parent="." unique_id=1311180186]
+layout_mode = 0
+offset_left = 1017.0
+offset_top = 65.0
+offset_right = 1515.0
+offset_bottom = 894.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6qrb7")
+
+[node name="RightPanel" type="Panel" parent="." unique_id=1790343390]
+layout_mode = 0
+offset_left = 1017.0
+offset_top = 57.0
+offset_right = 1515.0
+offset_bottom = 886.0
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_00ylm")
+
+[node name="CoinPanel" type="TextureRect" parent="RightPanel" unique_id=1006285469]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 16.0
+offset_right = 476.0
+offset_bottom = 91.0
+mouse_filter = 2
+texture = ExtResource("9_e14us")
+expand_mode = 1
+
+[node name="CoinLabel" type="Label" parent="RightPanel/CoinPanel" unique_id=1359259335]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 9.0
+offset_right = 317.0
+offset_bottom = 33.0
+theme_override_colors/font_color = Color(0.36078432, 0, 0, 1)
+theme_override_fonts/font = ExtResource("6_ludt0")
+theme_override_font_sizes/font_size = 15
+text = "Koin kamu"
+vertical_alignment = 1
+
+[node name="CoinIcon" type="TextureRect" parent="RightPanel/CoinPanel" unique_id=669340006]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 38.0
+offset_right = 42.0
+offset_bottom = 64.0
+mouse_filter = 2
+texture = ExtResource("10_prei6")
+expand_mode = 1
+
+[node name="CoinValue" type="Label" parent="RightPanel/CoinPanel" unique_id=1653267077]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 47.0
+offset_top = 37.0
+offset_right = 347.0
+offset_bottom = 67.0
+theme_override_colors/font_color = Color(0.36078432, 0, 0, 1)
+theme_override_fonts/font = ExtResource("5_rcguu")
+theme_override_font_sizes/font_size = 26
+text = "0"
+vertical_alignment = 1
+
+[node name="DeckCount" type="Panel" parent="RightPanel" unique_id=16208754]
+layout_mode = 0
+offset_left = 37.0
+offset_top = 112.0
+offset_right = 182.0
+offset_bottom = 156.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_r22nv")
+
+[node name="DeckCountLabel" type="Label" parent="RightPanel/DeckCount" unique_id=875319939]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 7.0
+offset_top = 1.0
+offset_right = 136.0
+offset_bottom = 43.0
+theme_override_colors/font_color = Color(0.36078432, 0, 0, 1)
+theme_override_fonts/font = ExtResource("5_rcguu")
+theme_override_font_sizes/font_size = 20
+text = "open DECK ( 0 )"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PauseButton" type="Button" parent="RightPanel" unique_id=1388578685]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 198.0
+offset_top = 112.0
+offset_right = 254.0
+offset_bottom = 156.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("5_rcguu")
+theme_override_font_sizes/font_size = 9
+theme_override_styles/normal = SubResource("StyleBoxFlat_frll7")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_vfyor")
+theme_override_styles/hover = SubResource("StyleBoxFlat_tqaam")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_3ngba")
+theme_override_styles/focus = SubResource("StyleBoxFlat_46mwv")
+
+[node name="PauseGlyph" type="Control" parent="RightPanel/PauseButton" unique_id=1307139627]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_right = 51.0
+offset_bottom = 50.0
+mouse_filter = 2
+script = ExtResource("11_oivf4")
+kind = 1
+glyph_color = Color(0.69803923, 0.05490196, 0.06666667, 1)
+
+[node name="PauseHover" type="Panel" parent="RightPanel/PauseButton" unique_id=1271597784]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_right = 51.0
+offset_bottom = 50.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8ofpg")
+
+[node name="ItemHeader" type="Label" parent="RightPanel" unique_id=190142536]
+layout_mode = 0
+offset_left = 29.0
+offset_top = 169.0
+offset_right = 329.0
+offset_bottom = 195.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("6_ludt0")
+theme_override_font_sizes/font_size = 15
+text = "Item kamu"
+vertical_alignment = 1
+
+[node name="PermanentSlots" type="Control" parent="RightPanel" unique_id=224522025]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_right = 496.0
+offset_bottom = 826.0
+mouse_filter = 2
+
+[node name="PermanentSlot1" parent="RightPanel/PermanentSlots" unique_id=189120867 instance=ExtResource("12_7x8mr")]
+layout_mode = 0
+offset_left = 29.0
+offset_top = 199.0
+offset_right = 229.0
+offset_bottom = 299.0
+
+[node name="PermanentSlot2" parent="RightPanel/PermanentSlots" unique_id=942587680 instance=ExtResource("12_7x8mr")]
+layout_mode = 0
+offset_left = 270.0
+offset_top = 199.0
+offset_right = 470.0
+offset_bottom = 299.0
+
+[node name="PermanentSlot3" parent="RightPanel/PermanentSlots" unique_id=1534893160 instance=ExtResource("12_7x8mr")]
+layout_mode = 0
+offset_left = 29.0
+offset_top = 323.0
+offset_right = 229.0
+offset_bottom = 423.0
+
+[node name="PermanentSlot4" parent="RightPanel/PermanentSlots" unique_id=256013920 instance=ExtResource("12_7x8mr")]
+layout_mode = 0
+offset_left = 270.0
+offset_top = 323.0
+offset_right = 470.0
+offset_bottom = 423.0
+
+[node name="UseHeader" type="Label" parent="RightPanel" unique_id=1184758646]
+layout_mode = 0
+offset_left = 29.0
+offset_top = 433.0
+offset_right = 329.0
+offset_bottom = 459.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("6_ludt0")
+theme_override_font_sizes/font_size = 15
+text = "Item 1x pakai"
+vertical_alignment = 1
+
+[node name="PageLabel" type="Label" parent="RightPanel" unique_id=2030902886]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 355.0
+offset_top = 432.0
+offset_right = 395.0
+offset_bottom = 456.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("5_rcguu")
+theme_override_font_sizes/font_size = 9
+text = "1/1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PrevPage" type="Button" parent="RightPanel" unique_id=652254819]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 395.0
+offset_top = 434.0
+offset_right = 415.0
+offset_bottom = 454.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("5_rcguu")
+theme_override_font_sizes/font_size = 8
+theme_override_styles/normal = SubResource("StyleBoxFlat_l81kw")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_qx4ew")
+theme_override_styles/hover = SubResource("StyleBoxFlat_deqwv")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_v424v")
+theme_override_styles/focus = SubResource("StyleBoxFlat_tv0lm")
+flat = true
+
+[node name="PrevGlyph" type="Control" parent="RightPanel/PrevPage" unique_id=270945470]
+anchors_preset = 0
+offset_right = 20.0
+offset_bottom = 20.0
+mouse_filter = 2
+script = ExtResource("11_oivf4")
+flip_h = true
+arrow = true
+
+[node name="NextPage" type="Button" parent="RightPanel" unique_id=1493453967]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 423.0
+offset_top = 434.0
+offset_right = 443.0
+offset_bottom = 454.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("5_rcguu")
+theme_override_font_sizes/font_size = 8
+theme_override_styles/normal = SubResource("StyleBoxFlat_insni")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_rugat")
+theme_override_styles/hover = SubResource("StyleBoxFlat_5evij")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_wvcww")
+theme_override_styles/focus = SubResource("StyleBoxFlat_w1lcm")
+flat = true
+
+[node name="NextGlyph" type="Control" parent="RightPanel/NextPage" unique_id=1240013520]
+anchors_preset = 0
+offset_right = 20.0
+offset_bottom = 20.0
+mouse_filter = 2
+script = ExtResource("11_oivf4")
+arrow = true
+
+[node name="UseSlots" type="Control" parent="RightPanel" unique_id=141820245]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_right = 496.0
+offset_bottom = 826.0
+mouse_filter = 2
+
+[node name="UseSlot1" parent="RightPanel/UseSlots" unique_id=1452502771 instance=ExtResource("14_rab0f")]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 467.0
+offset_right = 160.0
+offset_bottom = 612.0
+
+[node name="UseSlot2" parent="RightPanel/UseSlots" unique_id=1935567028 instance=ExtResource("14_rab0f")]
+layout_mode = 0
+offset_left = 185.0
+offset_top = 467.0
+offset_right = 315.0
+offset_bottom = 612.0
+
+[node name="UseSlot3" parent="RightPanel/UseSlots" unique_id=647959670 instance=ExtResource("14_rab0f")]
+layout_mode = 0
+offset_left = 340.0
+offset_top = 467.0
+offset_right = 470.0
+offset_bottom = 612.0
+
+[node name="TealBar" type="TextureRect" parent="RightPanel" unique_id=1994185528]
+layout_mode = 0
+offset_left = 29.0
+offset_top = 648.0
+offset_right = 468.0
+offset_bottom = 717.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_h2ar7")
+expand_mode = 1
+
+[node name="DarkBar" type="TextureRect" parent="RightPanel" unique_id=635968047]
+layout_mode = 0
+offset_left = 29.0
+offset_top = 730.0
+offset_right = 468.0
+offset_bottom = 799.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_scubb")
+expand_mode = 1
+
+[node name="PlaysValue" type="Label" parent="RightPanel" unique_id=2040505351]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 29.0
+offset_top = 648.0
+offset_right = 443.0
+offset_bottom = 717.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("5_rcguu")
+theme_override_font_sizes/font_size = 24
+text = "2"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="RerollsValue" type="Label" parent="RightPanel" unique_id=1099511536]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 29.0
+offset_top = 730.0
+offset_right = 443.0
+offset_bottom = 799.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("5_rcguu")
+theme_override_font_sizes/font_size = 24
+text = "3"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Operators" type="Control" parent="." unique_id=1826987682]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_right = 1600.0
+offset_bottom = 1200.0
+mouse_filter = 2
+
+[node name="Op1" parent="Operators" unique_id=49119588 instance=ExtResource("17_v3iuf")]
+layout_mode = 0
+offset_left = 194.0
+offset_top = 859.0
+offset_right = 329.0
+offset_bottom = 925.0
+
+[node name="Op2" parent="Operators" unique_id=1095321536 instance=ExtResource("17_v3iuf")]
+layout_mode = 0
+offset_left = 359.0
+offset_top = 859.0
+offset_right = 494.0
+offset_bottom = 925.0
+texture_normal = ExtResource("20_4cps6")
+
+[node name="Op3" parent="Operators" unique_id=2037163385 instance=ExtResource("17_v3iuf")]
+layout_mode = 0
+offset_left = 524.0
+offset_top = 859.0
+offset_right = 659.0
+offset_bottom = 925.0
+texture_normal = ExtResource("21_wmnq4")
+
+[node name="Op4" parent="Operators" unique_id=195085242 instance=ExtResource("17_v3iuf")]
+layout_mode = 0
+offset_left = 688.0
+offset_top = 859.0
+offset_right = 823.0
+offset_bottom = 925.0
+texture_normal = ExtResource("22_q3dw4")
+
+[node name="RerollButton" type="TextureButton" parent="." unique_id=1701216888]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 83.0
+offset_top = 944.0
+offset_right = 183.0
+offset_bottom = 1154.0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("23_h5wff")
+ignore_texture_size = true
+
+[node name="RerollHover" type="Panel" parent="RerollButton" unique_id=2043134069]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 95.0
+offset_bottom = 169.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1kg0e")
+
+[node name="RerollPress" type="Panel" parent="RerollButton" unique_id=1854123518]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 95.0
+offset_bottom = 169.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1c7k0")
+
+[node name="RerollDim" type="Panel" parent="RerollButton" unique_id=956136294]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 95.0
+offset_bottom = 169.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lmqq6")
+
+[node name="RerollPill" type="Panel" parent="RerollButton" unique_id=1951188205]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 7.0
+offset_top = 12.0
+offset_right = 93.0
+offset_bottom = 104.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ir2q4")
+
+[node name="RerollLabel" type="Label" parent="RerollButton" unique_id=85320531]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 7.0
+offset_top = 12.0
+offset_right = 93.0
+offset_bottom = 104.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("5_rcguu")
+theme_override_font_sizes/font_size = 17
+text = "BATAL"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlayButton" type="TextureButton" parent="." unique_id=257503147]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 835.0
+offset_top = 944.0
+offset_right = 935.0
+offset_bottom = 1130.0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("24_iapyc")
+ignore_texture_size = true
+
+[node name="PlayHover" type="Panel" parent="PlayButton" unique_id=1574477303]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 95.0
+offset_bottom = 169.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_w66pt")
+
+[node name="PlayPress" type="Panel" parent="PlayButton" unique_id=355845492]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 95.0
+offset_bottom = 169.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dyu4m")
+
+[node name="PlayDim" type="Panel" parent="PlayButton" unique_id=1923385190]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 95.0
+offset_bottom = 169.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_00d5k")
+
+[node name="PlayDebuffPill" type="Panel" parent="PlayButton" unique_id=1763226804]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 7.0
+offset_top = 12.0
+offset_right = 93.0
+offset_bottom = 104.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8ujpb")
+
+[node name="PlayDebuffLabel" type="Label" parent="PlayButton" unique_id=384843022]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 7.0
+offset_top = 12.0
+offset_right = 93.0
+offset_bottom = 104.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("5_rcguu")
+theme_override_font_sizes/font_size = 17
+text = "PAKAI"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CardShadow" type="Panel" parent="." unique_id=1932867897]
+layout_mode = 0
+offset_left = 188.0
+offset_top = 941.0
+offset_right = 829.0
+offset_bottom = 1126.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1paed")
+
+[node name="CardRowPanel" type="Panel" parent="." unique_id=543629323]
+layout_mode = 0
+offset_left = 188.0
+offset_top = 934.0
+offset_right = 829.0
+offset_bottom = 1119.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pyxiw")
+
+[node name="CardRowBorder" type="Panel" parent="." unique_id=882317358]
+layout_mode = 0
+offset_left = 189.0
+offset_top = 935.0
+offset_right = 828.0
+offset_bottom = 1118.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_rrdfm")
+
+[node name="CardLayer" type="Control" parent="." unique_id=1623475107]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_left = 188.0
+offset_top = 934.0
+offset_right = 829.0
+offset_bottom = 1119.0
+mouse_filter = 2
+
+[node name="BossPanel" type="TextureRect" parent="." unique_id=1625301443]
+layout_mode = 0
+offset_left = 1012.0
+offset_top = 936.0
+offset_right = 1520.0
+offset_bottom = 1140.0
+mouse_filter = 2
+texture = ExtResource("25_whh00")
+expand_mode = 1
+
+[node name="BossRound" type="Label" parent="BossPanel" unique_id=1088974127]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 29.0
+offset_top = 14.0
+offset_right = 153.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("5_rcguu")
+theme_override_font_sizes/font_size = 10
+text = "BOSS RONDE I"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EnemyPill" type="Label" parent="BossPanel" unique_id=434935618]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 161.0
+offset_top = 14.0
+offset_right = 229.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("5_rcguu")
+theme_override_font_sizes/font_size = 10
+text = "NPC 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NpcCount" type="Label" parent="BossPanel" unique_id=1197205712]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 442.0
+offset_top = 17.0
+offset_right = 475.0
+offset_bottom = 51.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("5_rcguu")
+theme_override_font_sizes/font_size = 18
+text = "1/3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StagePill" type="Label" parent="BossPanel" unique_id=1820554056]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 29.0
+offset_top = 128.0
+offset_right = 118.0
+offset_bottom = 162.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("5_rcguu")
+theme_override_font_sizes/font_size = 9
+text = "STAGE 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StageCount" type="Label" parent="BossPanel" unique_id=1701131078]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 440.0
+offset_top = 128.0
+offset_right = 473.0
+offset_bottom = 162.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("5_rcguu")
+theme_override_font_sizes/font_size = 18
+text = "1/4"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Alert" type="TextureRect" parent="BossPanel" unique_id=297602432]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 64.0
+offset_right = 46.0
+offset_bottom = 89.0
+mouse_filter = 2
+texture = ExtResource("26_wc4hy")
+expand_mode = 1
+
+[node name="BossMessage" type="Label" parent="BossPanel" unique_id=1173267430]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 58.0
+offset_top = 61.0
+offset_right = 464.0
+offset_bottom = 112.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("8_v1o7k")
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+clip_text = true
+max_lines_visible = 2
+
+[node name="PauseOverlay" type="Control" parent="." unique_id=1605888924]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 0
+offset_right = 1600.0
+offset_bottom = 1200.0
+
+[node name="Dim" type="ColorRect" parent="PauseOverlay" unique_id=1229727644]
+layout_mode = 0
+offset_right = 1600.0
+offset_bottom = 1200.0
+mouse_filter = 2
+color = Color(0.04, 0.07, 0.06, 0.72)
+
+[node name="PauseShadow" type="Panel" parent="PauseOverlay" unique_id=2095858236]
+layout_mode = 0
+offset_left = 560.0
+offset_top = 470.0
+offset_right = 1040.0
+offset_bottom = 710.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_w53a1")
+
+[node name="PauseInner" type="Panel" parent="PauseOverlay" unique_id=1112286427]
+layout_mode = 0
+offset_left = 566.0
+offset_top = 476.0
+offset_right = 1034.0
+offset_bottom = 704.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_soal7")
+
+[node name="PauseTitle" type="Label" parent="PauseOverlay" unique_id=1552617335]
+layout_mode = 0
+offset_left = 566.0
+offset_top = 520.0
+offset_right = 1034.0
+offset_bottom = 590.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("5_rcguu")
+theme_override_font_sizes/font_size = 44
+text = "PAUSE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PauseHint" type="Label" parent="PauseOverlay" unique_id=2065560518]
+layout_mode = 0
+offset_left = 566.0
+offset_top = 606.0
+offset_right = 1034.0
+offset_bottom = 646.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("8_v1o7k")
+theme_override_font_sizes/font_size = 18
+text = "Klik tombol pause untuk lanjut"
+horizontal_alignment = 1
+vertical_alignment = 1

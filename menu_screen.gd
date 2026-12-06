@@ -9,6 +9,8 @@ extends Control
 
 signal start_pressed
 signal quit_pressed
+signal guide_pressed
+signal page_closed
 
 const BG_PATH := "res://assets/Bg Home.png"
 const TITLE_FONT := preload("res://assets/fonts/Poppins-ExtraBold.ttf")
@@ -229,7 +231,7 @@ func _add_buttons() -> void:
 	setting_btn.pressed.connect(_open_page.bind(SubPage.Page.SETTING))
 
 	var guide_btn := _add_button("GUIDE", Vector2(488, 832), Vector2(174, 70), 6.0, false, CYAN)
-	guide_btn.pressed.connect(_open_modal.bind("GUIDE"))
+	guide_btn.pressed.connect(_on_guide)
 
 	var credit_btn := _add_button("CREDIT", Vector2(713, 832), Vector2(174, 70), 6.0, false, PURPLE)
 	credit_btn.pressed.connect(_open_page.bind(SubPage.Page.CREDIT))
@@ -348,6 +350,14 @@ func _on_quit() -> void:
 	quit_pressed.emit()
 
 
+func _on_guide() -> void:
+	guide_pressed.emit()
+
+
+func open_page(kind: SubPage.Page) -> void:
+	_open_page(kind)
+
+
 func _open_page(kind: SubPage.Page) -> void:
 	_close_modal()
 	if current_page != null:
@@ -361,6 +371,7 @@ func _close_page() -> void:
 	if current_page != null:
 		current_page.close()
 		current_page = null
+	page_closed.emit()
 
 
 func _open_modal(title: String) -> void:

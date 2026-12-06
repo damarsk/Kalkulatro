@@ -7,6 +7,11 @@ extends Control
 
 var gs := GameState.new()
 
+const GAME_SCREEN_SCENE := preload("res://game_screen.tscn")
+const DECK_POPUP_SCENE := preload("res://deck_popup.tscn")
+const SHOP_SCREEN_SCENE := preload("res://shop_screen.tscn")
+const GUIDE_SCREEN_SCENE := preload("res://guide_screen.tscn")
+
 # ===== PENGATURAN: bisa diubah di panel Inspector (klik node Control) =====
 @export_group("Dasar")
 @export var game_title := "BALATRO KATANYA"
@@ -35,7 +40,7 @@ var gs := GameState.new()
 @export var bonus_plays := 1          # bonus kesempatan main (sekali pakai)
 
 @export_group("Shop")
-@export var shop_card_offers := 4     # jumlah mystery pack yang dijual tiap kunjungan
+@export var shop_card_offers := 3     # jumlah mystery pack yang dijual tiap kunjungan
 @export var card_price := 6           # tiap pack berisi 2 kartu acak
 @export var hand_slot_price := 10
 @export var reroll_price := 6
@@ -59,37 +64,21 @@ var rounds_won := 0
 var busy := false          # true saat jeda (tombol main dikunci)
 var round_over := false
 var shop_offers: Array[Dictionary] = []
+var _setting_from_pause := false   # Setting dibuka dari pause, bukan dari menu
 
 # ===== NODE UI =====
-var game_ui: MarginContainer
+var game_ui: GameScreen
 var menu_panel: Control
+var guide_panel: GuideScreen
 var class_panel: Control
-var shop_panel: Control
+var shop_panel: ShopScreen
 var end_panel: Control
 var lose_panel: Control
 
-var boss_label: Label
-var score_label: Label
-var target_label: Label
-var expr_label: Label
-var info_label: Label
-var message_label: Label
-var hand_box: HBoxContainer
-var op_box: HBoxContainer
-var op_buttons := {}
-var reroll_btn: Button
-var play_btn: Button
-var item_box: VBoxContainer      # katalog item di sisi layar permainan
-
-var shop_coin_label: Label
-var shop_deck_label: Label
-var shop_list: VBoxContainer
-var shop_next_btn: Button
-var shop_refresh_btn: Button
+var _message_text := ""          # pesan terakhir untuk panel boss / info
 
 var deck_panel: Control
-var deck_grid: GridContainer
-var deck_info_label: Label
+var deck_popup
 var deck_prev: Control         # layar yang dibuka sebelum lihat deck
 
 
@@ -101,11 +90,14 @@ func _ready() -> void:
 	add_child(menu_panel)
 	menu_panel.connect("start_pressed", _on_start_pressed)
 	menu_panel.connect("quit_pressed", _on_quit_pressed)
+	menu_panel.connect("guide_pressed", _open_guide)
+	menu_panel.connect("page_closed", _on_menu_page_closed)
 	class_panel = _make_overlay("Selamat kamu telah naik kelas !!!", "LANJUT KE SHOP", _open_shop)
 	end_panel = _make_overlay("SELAMAT! Last Boss kalah, kamu LULUS!", "KEMBALI KE MENU", show_menu)
 	lose_panel = _make_overlay("GAME OVER", "KEMBALI KE MENU", show_menu)
 	_build_shop()
 	_build_deck_view()
+	_build_guide()
 
 	gs.state_changed.connect(_refresh)
 	gs.round_won.connect(_on_round_won)
@@ -119,6 +111,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
 		if deck_panel.visible:
 			_close_deck()
+		elif game_ui != null and game_ui.visible and game_ui.is_paused():
+			game_ui.set_paused(false)
 
 
 # =====================================================
@@ -177,16 +171,18 @@ func _stage_title() -> String:
 #  ALUR LAYAR
 # =====================================================
 func _hide_all() -> void:
-	for p in [game_ui, menu_panel, class_panel, shop_panel, end_panel, lose_panel, deck_panel]:
+	for p in [game_ui, menu_panel, guide_panel, class_panel, shop_panel, end_panel, lose_panel, deck_panel]:
 		p.visible = false
 
 
 func show_menu() -> void:
+	_setting_from_pause = false
 	_hide_all()
 	menu_panel.visible = true
 
 
 func _on_start_pressed() -> void:
+	_setting_from_pause = false
 	_build_stages()
 	_reset_run_state()
 	_hide_all()
@@ -196,6 +192,32 @@ func _on_start_pressed() -> void:
 
 func _on_quit_pressed() -> void:
 	get_tree().quit()
+
+
+func _on_pause_setting() -> void:
+	_setting_from_pause = true
+	if game_ui != null:
+		game_ui.set_paused(false)
+	_hide_all()
+	menu_panel.visible = true
+	menu_panel.call("open_page", SubPage.Page.SETTING)
+
+
+func _on_pause_home() -> void:
+	_setting_from_pause = false
+	if game_ui != null:
+		game_ui.set_paused(false)
+	_reset_run_state()
+	show_menu()
+
+
+func _on_menu_page_closed() -> void:
+	if not _setting_from_pause:
+		return
+	_setting_from_pause = false
+	_hide_all()
+	game_ui.visible = true
+	game_ui.set_paused(true)
 
 
 func _reset_run_state() -> void:
@@ -217,9 +239,9 @@ func _begin_stage() -> void:
 	var s: Dictionary = stages[stage_index]
 	gs.start_round(s["target"])
 	if gs.banked_plays > 0:
-		message_label.text = "Kesempatan main TERSIMPAN: +%d (tidak hangus, dipakai kapan saja)." % gs.banked_plays
+		_set_message("Kesempatan main TERSIMPAN: +%d (tidak hangus, dipakai kapan saja)." % gs.banked_plays)
 	else:
-		message_label.text = ""
+		_set_message("")
 
 
 # =====================================================
@@ -229,27 +251,69 @@ func _on_play_pressed() -> void:
 	if busy:
 		return
 	if gs.debuff_active():
-		message_label.text = "Selesaikan debuff dulu: tekan PAKAI atau BATAL."
+		_set_message("Selesaikan debuff dulu: tekan PAKAI atau BATAL.")
 		return
 	round_over = false
 	var res := gs.play()
 	var text := ""
 	if res["ok"]:
 		text = "Hasil: %s  =>  +%d skor" % [str(snappedf(res["value"], 0.01)), int(res["gained"])]
-		if round_over:   # signal menang/kalah sudah mengisi message_label
-			text += "  |  " + message_label.text
+		if round_over:   # signal menang/kalah sudah mengisi pesan
+			text += "  |  " + _message_text
 	else:
 		text = res["error"]
-	message_label.text = text
+	_set_message(text)
 
 
 ## Klik kartu angka: kalau sedang mode debuff -> jadi angka debuff,
-## kalau tidak -> masuk ke ekspresi skor (+ dan ×).
+## kalau tidak -> masuk ke ekspresi skor, atau lepas kalau sudah dipakai.
 func _on_hand_pressed(idx: int) -> void:
+	if idx < 0 or idx >= gs.hand.size():
+		return
+	if gs.debuff_active():
+		gs.debuff_toggle_card(idx)
+	elif gs.used[idx]:
+		gs.remove_number(idx)
+	else:
+		gs.add_number(idx)
+
+
+## Klik kanan kartu: selalu coba lepas dari ekspresi / pilihan debuff.
+func _on_card_right_pressed(idx: int) -> void:
+	if idx < 0 or idx >= gs.hand.size():
+		return
 	if gs.debuff_active():
 		gs.debuff_toggle_card(idx)
 	else:
-		gs.add_number(idx)
+		gs.remove_number(idx)
+
+
+func _on_reroll_pressed() -> void:
+	if busy or gs.debuff_active():
+		return
+	if gs.rerolls_left <= 0 or gs.draw_pile.is_empty():
+		return
+	gs.reroll()
+	_set_message("Angka diganti. Sisa ganti angka: %d." % gs.rerolls_left)
+
+
+## Operator yang tampil: + / × masuk ekspresi; − / ÷ memicu item debuff.
+func _on_operator_pressed(op: String) -> void:
+	if busy or gs.debuff_active():
+		return
+	if op == "+" or op == "×":
+		gs.add_operator(op)
+		return
+	var item_id := "minus_op_item" if op == "−" else "div_op_item"
+	if not gs.has_item(item_id):
+		_set_message("Item debuff %s belum kamu miliki. Beli di SHOP." % op)
+		return
+	gs.arm_debuff(op, item_id)
+	_set_message("Pilih angka untuk debuff %s, lalu tekan PAKAI." % op)
+
+
+func _on_debuff_cancel() -> void:
+	gs.debuff_cancel()
 
 
 ## Tombol "PAKAI" untuk debuff ( - / ÷ ) yang sedang menunggu angka.
@@ -258,9 +322,9 @@ func _on_apply_debuff() -> void:
 		return
 	var res := gs.apply_debuff()
 	if gs.round_active:
-		message_label.text = String(res["text"])
+		_set_message(String(res["text"]))
 	else:
-		message_label.text = "%s  |  %s" % [String(res["text"]), message_label.text]
+		_set_message("%s  |  %s" % [String(res["text"]), _message_text])
 	_refresh()
 
 
@@ -277,10 +341,10 @@ func _on_use_item(id: String) -> void:
 		return
 	var res := Items.use(id, gs)
 	if gs.round_active:
-		message_label.text = String(res["text"])
+		_set_message(String(res["text"]))
 	else:
 		# Efeknya langsung membuat ronde selesai -> tampilkan keduanya
-		message_label.text = "%s  |  %s" % [String(res["text"]), message_label.text]
+		_set_message("%s  |  %s" % [String(res["text"]), _message_text])
 	_refresh()
 
 
@@ -288,11 +352,12 @@ func _on_round_won() -> void:
 	round_over = true
 	busy = true
 	rounds_won += 1
+	_refresh()
 	var s: Dictionary = stages[stage_index]
 
 	# Last boss kalah -> tamat (tidak ada shop lagi)
 	if s["kind"] == "last":
-		message_label.text = "LAST BOSS DIKALAHKAN!"
+		_set_message("LAST BOSS DIKALAHKAN!")
 		await get_tree().create_timer(1.5).timeout
 		_reset_run_state()
 		_hide_all()
@@ -305,7 +370,7 @@ func _on_round_won() -> void:
 	if rounds_for_bonus > 0 and rounds_won % rounds_for_bonus == 0:
 		gs.add_banked_play(bonus_plays)      # DISIMPAN: tidak hangus walau tidak dipakai
 		text += " Bonus +%d kesempatan main (tersimpan sampai dipakai)." % bonus_plays
-	message_label.text = text
+	_set_message(text)
 
 	await get_tree().create_timer(1.5).timeout
 
@@ -322,7 +387,8 @@ func _on_round_won() -> void:
 func _on_round_lost() -> void:
 	round_over = true
 	busy = true
-	message_label.text = "KALAH!"
+	_refresh()
+	_set_message("KALAH!")
 	await get_tree().create_timer(1.5).timeout
 	_reset_run_state()
 	_hide_all()
@@ -334,11 +400,14 @@ func _on_round_lost() -> void:
 # =====================================================
 # Shop setelah musuh kalah: stok baru, tombol "LANJUT" menuju ronde berikutnya
 func _open_shop() -> void:
-	shop_next_btn.text = "LANJUT"
+	# HUD permainan di sisi kanan tetap terlihat; panel shop hanya menutupi
+	# sisi kiri layar (lihat shop_screen.gd).
 	_hide_all()
+	game_ui.visible = true
 	_generate_offers()
 	_render_shop()
 	shop_panel.visible = true
+	_refresh()
 
 
 func _on_shop_next() -> void:
@@ -359,35 +428,33 @@ func _on_refresh_shop() -> void:
 	gs.coins -= shop_refresh_price
 	_generate_offers()
 	_render_shop()
+	_refresh()
 
 
 func _generate_offers() -> void:
 	shop_offers.clear()
+	# Pack: 3 kartu ungu di baris paling atas.
 	for i in shop_card_offers:
 		shop_offers.append({"kind": "pack", "price": card_price, "sold": false})
-	# Operand kali selalu tersedia dan stok yang dibeli bisa disimpan sampai run berakhir.
+	# Operator + dan × selalu ada (dua tile kiri pada baris Operand).
 	shop_offers.append({"kind": "op", "op": "×", "price": op_price, "sold": false})
-	var ops: Array = ["+"]
-	ops.shuffle()
-	for i in mini(maxi(0, shop_op_offers - 1), ops.size()):
-		shop_offers.append({"kind": "op", "op": ops[i], "price": op_price, "sold": false})
-	# ITEM consumable: 1 entri = 1 pemakaian, dipakai dari bar item di layar permainan.
-	# Combine Card selalu ada, plus 1 item operand ( - / ÷ ) supaya debuff selalu bisa
-	# didapat, sisanya acak.
+	shop_offers.append({"kind": "op", "op": "+", "price": op_price, "sold": false})
+	# Debuff operand ÷ dan − tampil sebagai dua tile kanan pada baris Operand.
+	# Keduanya item sekali pakai, jadi ditangani sama seperti item consumable.
+	shop_offers.append({"kind": "item", "id": "div_op_item",
+		"price": Items.price_for("div_op_item", gs), "sold": false})
+	shop_offers.append({"kind": "item", "id": "minus_op_item",
+		"price": Items.price_for("minus_op_item", gs), "sold": false})
+	# Item konsumabel lain di kartu teal tinggi: Combine Card + sisanya acak.
+	# Debuff ÷ dan − sudah masuk baris Operand, jadi tidak diulang di sini.
 	var item_pool: Array[String] = Items.ids()
+	item_pool.erase("minus_op_item")
+	item_pool.erase("div_op_item")
 	item_pool.shuffle()
 	var chosen_items: Array[String] = []
 	if always_offer_combine_card and shop_item_offers > 0 and item_pool.has("combine_card"):
 		chosen_items.append("combine_card")     # item kunci, jangan sampai tidak muncul
 		item_pool.erase("combine_card")
-	if chosen_items.size() < shop_item_offers:
-		var op_ids: Array[String] = ["minus_op_item", "div_op_item"]
-		op_ids.shuffle()
-		for oid in op_ids:
-			if item_pool.has(oid):
-				chosen_items.append(oid)        # 1 item debuff operand per kunjungan
-				item_pool.erase(oid)
-				break
 	for i in mini(shop_item_offers - chosen_items.size(), item_pool.size()):
 		chosen_items.append(item_pool[i])
 	for iid in chosen_items:
@@ -396,127 +463,116 @@ func _generate_offers() -> void:
 	shop_offers.append({"kind": "reroll", "price": reroll_price, "sold": false})
 
 
-func _offer_text(o: Dictionary) -> String:
-	match o["kind"]:
-		"pack":
-			return "Mystery Pack  (2 kartu acak dari angka 0-9)"
-		"op":
-			var note := "  - sisa bagi" if o["op"] == "%" else ""
-			if o["op"] == "×":
-				return "Operand Kali × (bisa disimpan sampai run berakhir; sekali pakai)"
-			return "Operator %s  (sekali pakai)%s" % [o["op"], note]
-		"item":
-			var note := ""
-			if Items.price_grows(o["id"]):
-				note = "  (harga naik tiap dipakai - sekarang %d)" % int(o["price"])
-			var usage := "permanen" if Items.is_permanent(String(o["id"])) else "sekali pakai"
-			return "[%s] %s  (%s)  - %s%s" % [
-				Items.polarity_label(o["id"]), Items.item_name(o["id"]),
-				usage, String(Items.get_def(o["id"])["desc"]), note]
-		"hand":
-			return "+1 slot kartu di tangan  (sekarang %d)" % gs.hand_size
-		_:
-			return "+1 kesempatan ganti angka  (sekarang %d)" % gs.max_rerolls
-
-
-## Perkiraan skor terbaik yang bisa dicapai dengan batas digit sekarang (kasar):
-## digit 1 -> 9×8 = 72, digit 2 -> 99×98 = 9702, digit 3 -> 999×998, dst.
-func _max_plausible_score() -> int:
-	var hi := 0
-	for i in gs.max_digits:
-		hi = hi * 10 + 9
-	return hi * maxi(1, hi - 1)
-
-
-func _deck_summary() -> String:
-	var counts := {}
-	for d in 10:
-		counts[d] = 0
-	for c in gs.deck:
-		counts[c] += 1
-	var parts := PackedStringArray()
-	for d in 10:
-		parts.append("%d:%d" % [d, counts[d]])
-	return "  ".join(parts)
-
-
-func _extras_summary() -> String:
-	var parts := PackedStringArray()
-	for op in gs.all_operators:
-		var n := int(gs.extra_ops.get(op, 0))
-		if n > 0:
-			parts.append("%s: %d" % [op, n])
-	if parts.is_empty():
-		return "(kosong)"
-	return "  ".join(parts)
-
-
-## Ringkasan item consumable milik pemain, contoh: "Combine Card x2  Kopi Pahit x1"
-func _items_summary() -> String:
-	if gs.items.is_empty():
-		return "(kosong)"
-	var counts := {}
-	for id in gs.items:
-		counts[id] = int(counts.get(id, 0)) + 1
-	var keys: Array = counts.keys()
-	keys.sort()
-	var parts := PackedStringArray()
-	for id in keys:
-		parts.append("%s x%d" % [Items.item_name(String(id)), int(counts[id])])
-	return "  ".join(parts)
-
-
-func _permanent_items_summary() -> String:
-	if gs.permanent_items.is_empty():
-		return "(belum ada)"
-	var names := PackedStringArray()
-	for id in gs.permanent_items:
-		names.append(Items.item_name(id))
-	return ", ".join(names)
-
-
 func _render_shop() -> void:
-	shop_coin_label.text = "Koin kamu: %d" % gs.coins
-	# Tombol ganti tawaran: mati kalau koin tidak cukup
-	shop_refresh_btn.text = "⟳”„ GANTI TAWARAN (%d)" % shop_refresh_price
-	shop_refresh_btn.disabled = gs.coins < shop_refresh_price
-	shop_deck_label.text = "Deck (%d kartu)  [angka:jumlah]  |  Batas digit: %d (%s)\n%s\nOperator sekali-pakai milikmu: %s\nItem permanen: %s\nItem milikmu (sekali pakai): %s" % [
-		gs.deck.size(), gs.max_digits, gs.digit_word(), _deck_summary(),
-		_extras_summary(), _permanent_items_summary(), _items_summary()]
+	if shop_panel == null:
+		return
+	shop_panel.set_model(_build_shop_model())
 
-	for c in shop_list.get_children():
-		shop_list.remove_child(c)
-		c.queue_free()
 
+## Susun data tampilan untuk shop_screen.gd: 3 pack, 4 operand (+ × ÷ −),
+## dan 5 kartu item (3 tawaran item + slot tangan + ganti angka).
+func _build_shop_model() -> Dictionary:
+	var packs: Array = []
+	var operands: Array = []
+	var items: Array = []
 	for i in shop_offers.size():
 		var o: Dictionary = shop_offers[i]
-		if o["kind"] == "item":
-			o["price"] = Items.price_for(o["id"], gs)   # harga item bisa naik tiap dipakai
-		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", 16)
+		var kind := String(o["kind"])
+		match kind:
+			"pack":
+				packs.append({
+					"index": i,
+					"price": int(o["price"]),
+					"sold": bool(o["sold"]),
+					"disabled": bool(o["sold"]) or gs.coins < int(o["price"]),
+				})
+			"op":
+				operands.append(_operand_model(o, i))
+			"item":
+				var id := String(o["id"])
+				o["price"] = Items.price_for(id, gs)   # harga bisa naik tiap dipakai
+				if id == "minus_op_item" or id == "div_op_item":
+					operands.append(_operand_model(o, i))
+				else:
+					items.append(_item_model(o, i, id))
+			"hand":
+				items.append(_item_model(o, i, ""))
+			"reroll":
+				items.append(_item_model(o, i, ""))
 
-		var lbl := Label.new()
-		lbl.text = _offer_text(o)
-		# Autowrap WAJIB di sini: tanpa ini, teks item yang panjang membuat seluruh
-		# daftar lebih lebar dari layar dan semua tombol "Beli" terjepit keluar tampilan.
-		lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		lbl.custom_minimum_size = Vector2(0, 0)
-		row.add_child(lbl)
+	# Urutkan tile operand sesuai referensi: +, ×, ÷, −
+	var order := {"+": 0, "×": 1, "÷": 2, "−": 3}
+	operands.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		return int(order.get(String(a.get("glyph", "")), 9)) \
+			< int(order.get(String(b.get("glyph", "")), 9)))
 
-		var btn := Button.new()
-		var owned_permanent: bool = String(o["kind"]) == "item" and Items.is_permanent(String(o["id"])) \
-			and gs.has_permanent_item(String(o["id"]))
-		btn.text = "DIMILIKI" if owned_permanent else ("TERJUAL" if o["sold"] else "Beli (%d)" % o["price"])
-		btn.custom_minimum_size = Vector2(130, 44)
-		btn.size_flags_horizontal = Control.SIZE_SHRINK_END
-		btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		btn.disabled = o["sold"] or owned_permanent or gs.coins < o["price"] \
-			or (o["kind"] == "hand" and gs.hand_size >= max_hand_size)
-		btn.pressed.connect(_on_buy.bind(i))
-		row.add_child(btn)
+	return {
+		"coins": gs.coins,
+		"refresh_price": shop_refresh_price,
+		"refresh_disabled": gs.coins < shop_refresh_price,
+		"packs": packs,
+		"operands": operands,
+		"items": items,
+	}
 
-		shop_list.add_child(row)
+
+func _operand_model(o: Dictionary, index: int) -> Dictionary:
+	var glyph := ""
+	var id := String(o.get("id", ""))
+	var op := String(o.get("op", ""))
+	if id == "minus_op_item" or op == "-":
+		glyph = "−"
+	elif id == "div_op_item" or op == "÷":
+		glyph = "÷"
+	elif op == "×":
+		glyph = "×"
+	elif op == "+":
+		glyph = "+"
+	else:
+		glyph = op
+	var price := int(o.get("price", op_price))
+	return {
+		"index": index,
+		"glyph": glyph,
+		"price": price,
+		"sold": bool(o.get("sold", false)),
+		"disabled": bool(o.get("sold", false)) or gs.coins < price,
+	}
+
+
+func _item_model(o: Dictionary, index: int, id: String) -> Dictionary:
+	var title := ""
+	var desc := ""
+	var tag := ""
+	var owned := false
+	match String(o["kind"]):
+		"hand":
+			title = "Slot Tangan"
+			desc = "Tambah 1 slot kartu angka di tangan (sekarang %d)." % gs.hand_size
+			tag = "UPGRADE"
+		"reroll":
+			title = "Ganti Angka"
+			desc = "Tambah 1 kesempatan ganti angka (sekarang %d)." % gs.max_rerolls
+			tag = "UPGRADE"
+		_:
+			title = Items.item_name(id)
+			desc = String(Items.get_def(id).get("desc", ""))
+			tag = "PERMANEN" if Items.is_permanent(id) else "1× PAKAI"
+			owned = Items.is_permanent(id) and gs.has_permanent_item(id)
+	var price := int(o.get("price", 0))
+	var disabled := bool(o.get("sold", false)) or owned or gs.coins < price
+	if String(o["kind"]) == "hand" and gs.hand_size >= max_hand_size:
+		disabled = true
+	return {
+		"index": index,
+		"title": title,
+		"desc": desc,
+		"tag": tag,
+		"price": price,
+		"sold": bool(o.get("sold", false)),
+		"owned": owned,
+		"disabled": disabled,
+	}
 
 
 func _on_buy(i: int) -> void:
@@ -545,6 +601,7 @@ func _on_buy(i: int) -> void:
 			gs.add_reroll()
 	o["sold"] = true
 	_render_shop()
+	_refresh()
 
 
 func _sell_value(id: String) -> int:
@@ -566,25 +623,20 @@ func _on_sell_item(id: String, permanent: bool = false) -> void:
 #  LIHAT DECK
 # =====================================================
 func _open_deck() -> void:
-	if game_ui.visible:
-		deck_prev = game_ui
-	else:
-		deck_prev = shop_panel
-	deck_prev.visible = false
+	if deck_panel == null or deck_panel.visible:
+		return
+	# Deck tampil sebagai popup di atas layar yang sedang aktif (game/shop),
+	# bukan mengganti halaman.
 	_render_deck()
 	deck_panel.visible = true
 
 
 func _close_deck() -> void:
-	deck_panel.visible = false
-	if deck_prev != null:
-		deck_prev.visible = true
-	else:
-		game_ui.visible = true
+	if deck_panel != null:
+		deck_panel.visible = false
 
 
 func _render_deck() -> void:
-	var in_game := deck_prev == game_ui
 	var total := {}
 	var pile := {}
 	for d in 10:
@@ -595,41 +647,15 @@ func _render_deck() -> void:
 	for c in gs.draw_pile:
 		pile[c] += 1
 
-	if in_game:
-		deck_info_label.text = "Total %d kartu   |   Sisa di deck: %d   |   Terpakai/dibuang: %d   |   Di tangan: %d" % [
-			gs.deck.size(), gs.draw_pile.size(), gs.discard_pile.size(), gs.hand.size()]
-	else:
-		deck_info_label.text = "Total %d kartu" % gs.deck.size()
-
-	for c in deck_grid.get_children():
-		deck_grid.remove_child(c)
-		c.queue_free()
-
-	for d in 10:
-		var cell := PanelContainer.new()
-		cell.custom_minimum_size = Vector2(110, 120)
-		var v := VBoxContainer.new()
-		v.alignment = BoxContainer.ALIGNMENT_CENTER
-		cell.add_child(v)
-
-		var big := Label.new()
-		big.text = str(d)
-		big.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		big.add_theme_font_size_override("font_size", 40)
-		v.add_child(big)
-
-		var cnt := Label.new()
-		cnt.text = "Punya: %d" % total[d]
-		cnt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		v.add_child(cnt)
-
-		if in_game:
-			var left := Label.new()
-			left.text = "Sisa di deck: %d" % pile[d]
-			left.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			v.add_child(left)
-
-		deck_grid.add_child(cell)
+	if deck_popup != null:
+		deck_popup.show_data(
+			total,
+			pile,
+			gs.deck.size(),
+			gs.draw_pile.size(),
+			gs.discard_pile.size(),
+			gs.hand.size()
+		)
 
 
 # =====================================================
@@ -664,377 +690,90 @@ func _make_overlay(title_text: String, button_text: String, callback: Callable) 
 	return panel
 
 
-# Pola layar shop/deck: judul di atas, isi di tengah (bisa digulir),
-# tombol navigasi SELALU menempel di bawah layar supaya tidak pernah keluar layar.
-func _make_screen(margin_x: int) -> Dictionary:
-	var panel := Control.new()
-	add_child(panel)
-	panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-
-	var margin := MarginContainer.new()
-	panel.add_child(margin)
-	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	margin.add_theme_constant_override("margin_left", margin_x)
-	margin.add_theme_constant_override("margin_right", margin_x)
-	margin.add_theme_constant_override("margin_top", 20)
-	margin.add_theme_constant_override("margin_bottom", 20)
-
-	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 10)
-	margin.add_child(box)
-
-	return {"panel": panel, "box": box}
-
-
 func _build_shop() -> void:
-	var scr := _make_screen(120)
-	shop_panel = scr["panel"]
-	var box: VBoxContainer = scr["box"]
-
-	var title := Label.new()
-	title.text = "SHOP"
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override("font_size", 40)
-	box.add_child(title)
-
-	shop_coin_label = Label.new()
-	box.add_child(shop_coin_label)
-
-	# Bagian tengah: bisa digulir kalau isinya panjang
-	var scroll := ScrollContainer.new()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	# AUTO (bukan DISABLED): jaring pengaman supaya isi shop yang terlalu lebar
-	# masih bisa digeser, tidak tersembunyi di luar layar seperti sebelumnya.
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
-	box.add_child(scroll)
-
-	var content := VBoxContainer.new()
-	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	content.add_theme_constant_override("separation", 12)
-	scroll.add_child(content)
-
-	shop_deck_label = Label.new()
-	shop_deck_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	content.add_child(shop_deck_label)
-
-	shop_list = VBoxContainer.new()
-	shop_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	shop_list.add_theme_constant_override("separation", 8)
-	content.add_child(shop_list)
-
-	# Tombol bawah: selalu terlihat
-	var bottom := HBoxContainer.new()
-	bottom.alignment = BoxContainer.ALIGNMENT_CENTER
-	bottom.add_theme_constant_override("separation", 16)
-	box.add_child(bottom)
-
-	var deck_btn := Button.new()
-	deck_btn.text = "LIHAT DECK"
-	deck_btn.custom_minimum_size = Vector2(200, 50)
-	deck_btn.pressed.connect(_open_deck)
-	bottom.add_child(deck_btn)
-
-	# Ganti tawaran (refresh stok) dengan beberapa koin
-	shop_refresh_btn = Button.new()
-	shop_refresh_btn.text = "🔄 GANTI TAWARAN (%d)" % shop_refresh_price
-	shop_refresh_btn.custom_minimum_size = Vector2(240, 50)
-	shop_refresh_btn.pressed.connect(_on_refresh_shop)
-	bottom.add_child(shop_refresh_btn)
-
-	shop_next_btn = Button.new()
-	shop_next_btn.text = "LANJUT"
-	shop_next_btn.custom_minimum_size = Vector2(260, 50)
-	shop_next_btn.pressed.connect(_on_shop_next)
-	bottom.add_child(shop_next_btn)
+	shop_panel = SHOP_SCREEN_SCENE.instantiate()
+	add_child(shop_panel)
+	shop_panel.visible = false
+	shop_panel.buy_requested.connect(_on_buy)
+	shop_panel.refresh_requested.connect(_on_refresh_shop)
+	shop_panel.next_requested.connect(_on_shop_next)
+	shop_panel.deck_requested.connect(_open_deck)
 
 
 func _build_deck_view() -> void:
-	var scr := _make_screen(60)
-	deck_panel = scr["panel"]
-	var box: VBoxContainer = scr["box"]
+	deck_popup = DECK_POPUP_SCENE.instantiate()
+	add_child(deck_popup)
+	deck_popup.visible = false
+	deck_popup.closed.connect(_close_deck)
+	deck_panel = deck_popup
 
-	var title := Label.new()
-	title.text = "DECK KAMU"
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override("font_size", 40)
-	box.add_child(title)
 
-	deck_info_label = Label.new()
-	deck_info_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	deck_info_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	box.add_child(deck_info_label)
+func _build_guide() -> void:
+	guide_panel = GUIDE_SCREEN_SCENE.instantiate() as GuideScreen
+	add_child(guide_panel)
+	guide_panel.visible = false
+	guide_panel.back_pressed.connect(_close_guide)
 
-	var scroll := ScrollContainer.new()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	box.add_child(scroll)
 
-	var center := CenterContainer.new()
-	center.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll.add_child(center)
+func _open_guide() -> void:
+	_hide_all()
+	guide_panel.reset_tab()
+	guide_panel.visible = true
 
-	deck_grid = GridContainer.new()
-	deck_grid.columns = 5
-	deck_grid.add_theme_constant_override("h_separation", 14)
-	deck_grid.add_theme_constant_override("v_separation", 14)
-	center.add_child(deck_grid)
 
-	var bottom := HBoxContainer.new()
-	bottom.alignment = BoxContainer.ALIGNMENT_CENTER
-	box.add_child(bottom)
-
-	var close_btn := Button.new()
-	close_btn.text = "TUTUP"
-	close_btn.custom_minimum_size = Vector2(260, 50)
-	close_btn.pressed.connect(_close_deck)
-	bottom.add_child(close_btn)
+func _close_guide() -> void:
+	show_menu()
 
 
 func _build_ui() -> void:
-	game_ui = MarginContainer.new()
+	game_ui = GAME_SCREEN_SCENE.instantiate() as GameScreen
 	add_child(game_ui)
-	game_ui.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	game_ui.add_theme_constant_override("margin_left", 40)
-	game_ui.add_theme_constant_override("margin_right", 40)
-	game_ui.add_theme_constant_override("margin_top", 30)
-	game_ui.add_theme_constant_override("margin_bottom", 30)
+	game_ui.set_state(gs)
+	game_ui.reroll_pressed.connect(_on_reroll_pressed)
+	game_ui.play_pressed.connect(_on_play_pressed)
+	game_ui.card_pressed.connect(_on_hand_pressed)
+	game_ui.card_right_pressed.connect(_on_card_right_pressed)
+	game_ui.operator_pressed.connect(_on_operator_pressed)
+	game_ui.item_used.connect(_on_use_item)
+	game_ui.deck_pressed.connect(_open_deck)
+	game_ui.debuff_apply_pressed.connect(_on_apply_debuff)
+	game_ui.debuff_cancel_pressed.connect(_on_debuff_cancel)
+	game_ui.setting_requested.connect(_on_pause_setting)
+	game_ui.home_requested.connect(_on_pause_home)
 
-	var columns := HBoxContainer.new()
-	columns.add_theme_constant_override("separation", 22)
-	game_ui.add_child(columns)
-	var vbox := VBoxContainer.new()
-	vbox.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vbox.add_theme_constant_override("separation", 14)
-	columns.add_child(vbox)
-	var item_side := PanelContainer.new()
-	item_side.custom_minimum_size.x = 300
-	item_side.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	columns.add_child(item_side)
-	var item_scroll := ScrollContainer.new()
-	item_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	item_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	item_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	item_side.add_child(item_scroll)
-	var item_content := VBoxContainer.new()
-	item_content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	item_content.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	item_content.add_theme_constant_override("separation", 8)
-	item_scroll.add_child(item_content)
-	var item_title := Label.new()
-	item_title.text = "KATALOG ITEM"
-	item_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	item_content.add_child(item_title)
-	item_box = VBoxContainer.new()
-	item_box.add_theme_constant_override("separation", 8)
-	item_content.add_child(item_box)
 
-	boss_label = Label.new()
-	score_label = Label.new()
-	target_label = Label.new()
-	expr_label = Label.new()
-	info_label = Label.new()
-	message_label = Label.new()
-	for l in [boss_label, score_label, target_label, info_label]:
-		vbox.add_child(l)
-
-	expr_label.add_theme_font_size_override("font_size", 32)
-	vbox.add_child(expr_label)
-	vbox.add_child(message_label)
-
-	# Tombol operator (tiap operator sekali pakai per ekspresi)
-	op_box = HBoxContainer.new()
-	vbox.add_child(op_box)
-	for op in gs.all_operators:
-		var b := Button.new()
-		b.text = op
-		b.custom_minimum_size = Vector2(80, 50)
-		b.pressed.connect(gs.add_operator.bind(op))
-		op_box.add_child(b)
-		op_buttons[op] = b
-
-	# Tombol angka (diisi ulang di _refresh)
-	hand_box = HBoxContainer.new()
-	hand_box.add_theme_constant_override("separation", 10)
-	vbox.add_child(hand_box)
-
-	# Tombol aksi
-	var actions := HBoxContainer.new()
-	vbox.add_child(actions)
-
-	reroll_btn = Button.new()
-	reroll_btn.pressed.connect(gs.reroll)
-	actions.add_child(reroll_btn)
-
-	var back_btn := Button.new()
-	back_btn.text = "Hapus"
-	back_btn.pressed.connect(gs.backspace)
-	actions.add_child(back_btn)
-
-	var clear_btn := Button.new()
-	clear_btn.text = "Bersihkan"
-	clear_btn.pressed.connect(gs.clear_expression)
-	actions.add_child(clear_btn)
-
-	play_btn = Button.new()
-	play_btn.text = "MULAI HITUNG ="
-	play_btn.pressed.connect(_on_play_pressed)
-	actions.add_child(play_btn)
-
-	# Tombol di field: buka shop & lihat deck
-	var field_btns := HBoxContainer.new()
-	vbox.add_child(field_btns)
-
-	var deck_btn := Button.new()
-	deck_btn.text = "LIHAT DECK"
-	deck_btn.custom_minimum_size = Vector2(140, 44)
-	deck_btn.pressed.connect(_open_deck)
-	field_btns.add_child(deck_btn)
+func _set_message(text: String) -> void:
+	_message_text = text
+	if game_ui != null:
+		game_ui.set_message(text)
 
 
 # =====================================================
 #  REFRESH TAMPILAN
 # =====================================================
 func _refresh() -> void:
-	if stages.is_empty():
+	if game_ui == null or stages.is_empty():
 		return
-	boss_label.text = _stage_title()
-	score_label.text = "Skor kamu: %d" % gs.total_score
-	# HP musuh = skor yang harus dikumpulkan. Kalau HP-nya di luar jangkauan batas
-	# digit sekarang, kasih peringatan (ini hasil analisis keseimbangan).
-	var warn := ""
-	if gs.target_score > _max_plausible_score():
-		warn = ""
-	target_label.text = "HP musuh: %d    (sisa %d lagi)%s" % [
-		gs.target_score, maxi(0, gs.target_score - gs.total_score), warn]
-	var bank := "  (+%d tersimpan)" % gs.banked_plays if gs.banked_plays > 0 else ""
-	info_label.text = "Koin: %d    Kesempatan main: %d%s    Ganti angka: %d    Batas digit: %d (%s)    Deck: %d (sisa di deck %d)\nItem permanen: %s" % [
-		gs.coins, gs.plays_left, bank, gs.rerolls_left, gs.max_digits, gs.digit_word(),
-		gs.deck.size(), gs.draw_pile.size(), _permanent_items_summary()]
-
-	var txt := gs.get_expression_text()
-	if gs.debuff_active():
-		expr_label.text = "MODE DEBUFF: %s   (klik angka di tangan, lalu tekan PAKAI)" % gs.debuff_label()
-	elif txt != "":
-		expr_label.text = txt
-	else:
-		expr_label.text = "Susun angka.. (batas %d digit per bilangan)" % gs.max_digits
-
-	# Di mode debuff, aksi lain dikunci dulu supaya pilihan angkanya tidak kacau.
-	reroll_btn.text = "GANTI ANGKA (%d)" % gs.rerolls_left
-	if gs.draw_pile.is_empty():
-		reroll_btn.text += " - deck habis"
-	reroll_btn.disabled = gs.debuff_active() or gs.rerolls_left <= 0 or gs.draw_pile.is_empty()
-	play_btn.disabled = gs.debuff_active()
-
-	# Operator: tampil kalau dimiliki, mati kalau jatahnya di ekspresi ini habis.
-	# "(+n)" = n operator sekali-pakai dari shop yang masih kamu simpan
-	# Di field cuma ada + dan ×; "-" dan "÷" sudah jadi item debuff.
-	for op in op_buttons:
-		var ob := op_buttons[op] as Button
-		ob.visible = gs.owns_operator(op)
-		var extra := int(gs.extra_ops.get(op, 0))
-		if op == "+":
-			ob.text = "+ (sisa: %d)" % maxi(0, gs.ops_available(op))
-		else:
-			ob.text = "× (stok: %d, sisa ekspresi: %d)" % [extra, maxi(0, gs.ops_available(op))]
-		ob.disabled = gs.debuff_active() or gs.ops_available(op) <= 0
-
-	# Bangun ulang tombol angka. Di mode debuff, kartu jadi pilihan ANGKA untuk debuff.
-	var in_debuff := gs.debuff_active()
-	for c in hand_box.get_children():
-		hand_box.remove_child(c)
-		c.queue_free()
-	for i in gs.hand.size():
-		var b := Button.new()
-		var picked := in_debuff and gs.debuff_cards.has(i)
-		b.text = ("✓ " if picked else "") + str(gs.hand[i])
-		b.custom_minimum_size = Vector2(70, 90)
-		b.add_theme_font_size_override("font_size", 32)
-		if picked:
-			b.add_theme_color_override("font_color", Color(1.0, 0.85, 0.2))
-		b.disabled = (not in_debuff) and gs.used[i]
-		b.pressed.connect(_on_hand_pressed.bind(i))
-		hand_box.add_child(b)
-
-	# Bangun ulang bar item (consumable). Tombol mati saat jeda / ronde sudah selesai.
-	for c in item_box.get_children():
-		item_box.remove_child(c)
-		c.queue_free()
-	if in_debuff:
-		var active_card := _new_item_card("Debuff %s" % gs.debuff_label())
-		var active_row := HBoxContainer.new()
-		active_card.add_child(active_row)
-		var use_btn := Button.new()
-		use_btn.text = "PAKAI"
-		use_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		use_btn.disabled = busy or not gs.round_active or gs.debuff_cards.is_empty()
-		use_btn.pressed.connect(_on_apply_debuff)
-		active_row.add_child(use_btn)
-		var cancel_btn := Button.new()
-		cancel_btn.text = "BATAL"
-		cancel_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		cancel_btn.disabled = busy or not gs.round_active
-		cancel_btn.pressed.connect(gs.debuff_cancel)
-		active_row.add_child(cancel_btn)
-	if gs.items.is_empty() and gs.permanent_items.is_empty():
-		var none := Label.new()
-		none.text = "Belum ada item. Beli di SHOP."
-		none.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		item_box.add_child(none)
-	var counts := {}
-	for id in gs.items:
-		counts[id] = int(counts.get(id, 0)) + 1
-	var keys: Array = counts.keys()
-	keys.sort()
-	for id in keys:
-		var iid := String(id)
-		var desc := String(Items.get_def(iid).get("desc", ""))
-		var card := _new_item_card("%s x%d" % [Items.item_name(iid), int(counts[id])], desc)
-		var row := HBoxContainer.new()
-		card.add_child(row)
-		var use_item_btn := Button.new()
-		use_item_btn.text = "Pakai"
-		use_item_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		use_item_btn.disabled = in_debuff or busy or not gs.round_active
-		use_item_btn.pressed.connect(_on_use_item.bind(iid))
-		row.add_child(use_item_btn)
-		var sell_btn := Button.new()
-		sell_btn.text = "Jual 1\n%d koin" % _sell_value(iid)
-		sell_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		sell_btn.disabled = in_debuff or busy or not gs.round_active
-		sell_btn.pressed.connect(_on_sell_item.bind(iid, false))
-		row.add_child(sell_btn)
-	for permanent_id in gs.permanent_items:
-		var permanent_card := _new_item_card(
-			Items.item_name(permanent_id),
-			String(Items.get_def(permanent_id).get("desc", ""))
-		)
-		var permanent_row := HBoxContainer.new()
-		permanent_card.add_child(permanent_row)
-		var passive_label := Label.new()
-		passive_label.text = "Aktif"
-		passive_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		passive_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		permanent_row.add_child(passive_label)
-		var sell_permanent_btn := Button.new()
-		sell_permanent_btn.text = "Jual\n%d koin" % _sell_value(permanent_id)
-		sell_permanent_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		sell_permanent_btn.disabled = in_debuff or busy or not gs.round_active
-		sell_permanent_btn.pressed.connect(_on_sell_item.bind(permanent_id, true))
-		permanent_row.add_child(sell_permanent_btn)
-
-
-func _new_item_card(item_name: String, description: String = "") -> VBoxContainer:
-	var panel := PanelContainer.new()
-	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	panel.tooltip_text = description
-	item_box.add_child(panel)
-	var content := VBoxContainer.new()
-	content.add_theme_constant_override("separation", 5)
-	panel.add_child(content)
-	var title := Label.new()
-	title.text = item_name
-	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	content.add_child(title)
-	return content
+	var s: Dictionary = stages[clampi(stage_index, 0, stages.size() - 1)]
+	var class_num := int(s.get("class", 1))
+	var kind := String(s.get("kind", "npc"))
+	var boss_name := "LAST BOSS"
+	if kind != "last" and class_num - 1 < boss_names.size():
+		boss_name = boss_names[class_num - 1]
+	var enemy_name := "LAST BOSS"
+	match kind:
+		"npc":
+			enemy_name = "NPC %d" % int(s.get("number", 1))
+		"boss":
+			enemy_name = boss_name
+	game_ui.set_view({
+		"stage": s,
+		"boss_name": boss_name,
+		"enemy_name": enemy_name,
+		"stage_total": stage_multipliers.size(),
+		"npc_total": maxi(1, stage_multipliers.size() - 1),
+		"message": _message_text,
+		"busy": busy,
+		"round_over": round_over,
+	})
+	game_ui.refresh()

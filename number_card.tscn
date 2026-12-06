@@ -1,0 +1,120 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/No1.png" id="1_m7pes"]
+[ext_resource type="Script" path="res://number_card.gd" id="2_ptf3r"]
+[ext_resource type="Script" path="res://check_mark.gd" id="3_y1ato"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k0la8"]
+atlas = ExtResource("1_m7pes")
+region = Rect2(0, 0, 115, 125)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_llodc"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 1, 1, 0.9)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_88shn"]
+bg_color = Color(1, 1, 1, 0.16)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jwvqk"]
+bg_color = Color(0, 0, 0, 0.42)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xsnnv"]
+bg_color = Color(1, 0.85, 0.2, 0.2)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dla1w"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 0.88, 0.25, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[node name="NumberCard" type="TextureButton" unique_id=1996644952]
+offset_right = 106.0
+offset_bottom = 115.0
+texture_normal = SubResource("AtlasTexture_k0la8")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("2_ptf3r")
+
+[node name="HoverOutline" type="Panel" parent="." unique_id=1100747039]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_llodc")
+
+[node name="PressPanel" type="Panel" parent="." unique_id=310220131]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_88shn")
+
+[node name="DimPanel" type="Panel" parent="." unique_id=524717975]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_jwvqk")
+
+[node name="SelectPanel" type="Panel" parent="." unique_id=420393633]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_xsnnv")
+
+[node name="SelectOutline" type="Panel" parent="." unique_id=601593552]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dla1w")
+
+[node name="Check" type="Control" parent="." unique_id=1411779587]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -29.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = 29.0
+mouse_filter = 2
+script = ExtResource("3_y1ato")

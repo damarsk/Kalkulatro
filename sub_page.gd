@@ -448,7 +448,9 @@ func _sync_display_mode() -> void:
 		mode == DisplayServer.WINDOW_MODE_FULLSCREEN
 		or mode == DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN
 	)
-	if not _fullscreen:
+	# Jangan simpan ukuran window saat maximized: kalau disimpan, tombol
+	# "Windowed" akan mengembalikan window selebar layar, bukan window 4:3.
+	if not _fullscreen and mode != DisplayServer.WINDOW_MODE_MAXIMIZED:
 		_windowed_size = DisplayServer.window_get_size()
 		_windowed_pos = DisplayServer.window_get_position()
 
@@ -459,27 +461,45 @@ func _apply_display_mode(want_fullscreen: bool) -> void:
 		mode == DisplayServer.WINDOW_MODE_FULLSCREEN
 		or mode == DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN
 	)
-	if want_fullscreen == currently_fullscreen:
+	var currently_maximized := mode == DisplayServer.WINDOW_MODE_MAXIMIZED
+	if want_fullscreen == currently_fullscreen \
+			and not (not want_fullscreen and currently_maximized):
 		_fullscreen = want_fullscreen
 		return
 
+	_fullscreen = want_fullscreen
 	if want_fullscreen:
-		_windowed_size = DisplayServer.window_get_size()
-		_windowed_pos = DisplayServer.window_get_position()
+		# Dari maximized, pertahankan ukuran windowed terakhir (4:3) supaya
+		# saat kembali ke Windowed layarnya tidak ikut selebar monitor.
+		if not currently_maximized:
+			_windowed_size = DisplayServer.window_get_size()
+			_windowed_pos = DisplayServer.window_get_position()
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 	else:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
-		if _windowed_size.x > 0 and _windowed_size.y > 0:
-			DisplayServer.window_set_size(_windowed_size)
-			var target_pos := _windowed_pos
-			if target_pos.x < 0 or target_pos.y < 0:
-				var screen := DisplayServer.window_get_current_screen()
-				var screen_pos := DisplayServer.screen_get_position(screen)
-				var screen_size := DisplayServer.screen_get_size(screen)
-				target_pos = screen_pos + (screen_size - _windowed_size) / 2
-			DisplayServer.window_set_position(target_pos)
+		# Tunggu window manager selesai keluar dari fullscreen/maximized
+		# sebelum mengatur posisi, kalau tidak ukurannya bisa terpotong.
+		_restore_windowed_geometry.call_deferred()
 
-	_fullscreen = want_fullscreen
+
+func _restore_windowed_geometry() -> void:
+	# Ukuran window dipulihkan sendiri oleh window manager / Godot. Jangan
+	# memanggil window_set_size di sini: kalau dilakukan saat transisi dari
+	# fullscreen, ukurannya bisa terpotong oleh window manager.
+	await get_tree().process_frame
+	await get_tree().process_frame
+	if DisplayServer.window_get_mode() != DisplayServer.WINDOW_MODE_WINDOWED:
+		return
+	var target_pos := _windowed_pos
+	if target_pos.x < 0 or target_pos.y < 0:
+		var size := _windowed_size
+		if size.x <= 0 or size.y <= 0:
+			size = DisplayServer.window_get_size()
+		var screen := DisplayServer.window_get_current_screen()
+		var screen_pos := DisplayServer.screen_get_position(screen)
+		var screen_size := DisplayServer.screen_get_size(screen)
+		target_pos = screen_pos + (screen_size - size) / 2
+	DisplayServer.window_set_position(target_pos)
 
 
 func _draw_credit() -> void:

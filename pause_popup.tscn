@@ -1,0 +1,173 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Texture2D" uid="uid://bt8fe72sd5v45" path="res://assets/Bg PopUp Pause.png" id="1_bg"]
+[ext_resource type="FontFile" uid="uid://vgrtleyo0jmx" path="res://assets/fonts/ApexMk3-Medium.otf" id="2_apex"]
+[ext_resource type="FontFile" uid="uid://hro4rfqulaww" path="res://assets/fonts/Poppins-Bold.ttf" id="3_poppins"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pause_cyan"]
+bg_color = Color(0.054902, 0.635294, 0.698039, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pause_cyan_hover"]
+bg_color = Color(0.149412, 0.671765, 0.728235, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pause_cyan_press"]
+bg_color = Color(0.047216, 0.546353, 0.600314, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pause_olive"]
+bg_color = Color(0.698039, 0.686275, 0.054902, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pause_olive_hover"]
+bg_color = Color(0.728235, 0.717647, 0.149412, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pause_olive_press"]
+bg_color = Color(0.600314, 0.590196, 0.047216, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pause_red"]
+bg_color = Color(0.698039, 0.054902, 0.066667, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pause_red_hover"]
+bg_color = Color(0.728235, 0.149412, 0.16, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pause_red_press"]
+bg_color = Color(0.600314, 0.047216, 0.057333, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pause_focus"]
+
+[node name="PausePanel" type="TextureRect"]
+offset_left = 260.0
+offset_top = 160.0
+offset_right = 1340.0
+offset_bottom = 1040.0
+mouse_filter = 0
+texture = ExtResource("1_bg")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="PauseTitle" type="Label" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 118.0
+offset_right = 1080.0
+offset_bottom = 208.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_poppins")
+theme_override_font_sizes/font_size = 64
+text = "PAUSE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PauseResume" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 290.0
+offset_top = 255.0
+offset_right = 790.0
+offset_bottom = 339.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_apex")
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("StyleBoxFlat_pause_cyan")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pause_cyan_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pause_cyan_press")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_pause_focus")
+text = "RESUME"
+
+[node name="PauseSetting" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 290.0
+offset_top = 363.0
+offset_right = 790.0
+offset_bottom = 447.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_apex")
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("StyleBoxFlat_pause_olive")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pause_olive_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pause_olive_press")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_pause_focus")
+text = "SETTING"
+
+[node name="PauseHome" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 290.0
+offset_top = 470.0
+offset_right = 790.0
+offset_bottom = 554.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_apex")
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("StyleBoxFlat_pause_red")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pause_red_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pause_red_press")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_pause_focus")
+text = "RETURN TO HOME"
+
+[node name="PauseExit" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 390.0
+offset_top = 659.0
+offset_right = 690.0
+offset_bottom = 743.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_apex")
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("StyleBoxFlat_pause_red")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pause_red_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pause_red_press")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_pause_focus")
+text = "EXIT"

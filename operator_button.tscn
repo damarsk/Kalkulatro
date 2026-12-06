@@ -1,0 +1,90 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/Bagi.png" id="1_yarxx"]
+[ext_resource type="Script" path="res://operator_button.gd" id="2_33f36"]
+[ext_resource type="FontFile" path="res://assets/fonts/ApexMk3-Medium.otf" id="3_rb1a5"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jioxu"]
+bg_color = Color(0, 0, 0, 0.45)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_trmqo"]
+bg_color = Color(1, 1, 1, 0.1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y4fj5"]
+bg_color = Color(1, 1, 1, 0.22)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_omxyj"]
+bg_color = Color(0, 0, 0, 0.45)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="OperatorButton" type="TextureButton" unique_id=1511967920]
+offset_right = 105.0
+offset_bottom = 56.0
+texture_normal = ExtResource("1_yarxx")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("2_33f36")
+
+[node name="DisabledPanel" type="Panel" parent="." unique_id=1183855371]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_jioxu")
+
+[node name="HoverPanel" type="Panel" parent="." unique_id=677933086]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_trmqo")
+
+[node name="PressPanel" type="Panel" parent="." unique_id=1692860189]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_y4fj5")
+
+[node name="Badge" type="Panel" parent="." unique_id=352532495]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 113.0
+offset_top = 2.0
+offset_right = 133.0
+offset_bottom = 18.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_omxyj")
+
+[node name="BadgeLabel" type="Label" parent="Badge" unique_id=1546274836]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = -4.0
+offset_right = 20.0
+offset_bottom = 19.0
+theme_override_fonts/font = ExtResource("3_rb1a5")
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1

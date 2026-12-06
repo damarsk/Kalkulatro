@@ -462,6 +462,34 @@ func backspace() -> void:
 	state_changed.emit()
 
 
+## Lepas satu kartu tertentu dari ekspresi (klik kartu yang sudah dipakai).
+## Token dirapikan supaya tidak menyisakan operator menggantung.
+func remove_number(idx: int) -> bool:
+	for i in range(tokens.size() - 1, -1, -1):
+		var t = tokens[i]
+		if t["type"] == "num" and int(t["idx"]) == idx:
+			tokens.remove_at(i)
+			if idx >= 0 and idx < used.size():
+				used[idx] = false
+			_sanitize_tokens()
+			state_changed.emit()
+			return true
+	return false
+
+
+func _sanitize_tokens() -> void:
+	while not tokens.is_empty() and tokens[0]["type"] == "op":
+		tokens.remove_at(0)
+	var i := 1
+	while i < tokens.size():
+		if tokens[i]["type"] == "op" and tokens[i - 1]["type"] == "op":
+			tokens.remove_at(i)
+		else:
+			i += 1
+	if not tokens.is_empty() and tokens[tokens.size() - 1]["type"] == "op":
+		tokens.remove_at(tokens.size() - 1)
+
+
 func clear_expression() -> void:
 	for t in tokens:
 		if t["type"] == "num":

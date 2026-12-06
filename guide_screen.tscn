@@ -1,0 +1,1405 @@
+[gd_scene load_steps=61 format=3]
+
+[ext_resource type="Script" path="res://guide_screen.gd" id="1_guide"]
+[ext_resource type="Script" path="res://dashed_panel.gd" id="2_dash"]
+[ext_resource type="Texture2D" path="res://assets/Bg Home 2.png" id="3_bg"]
+[ext_resource type="Texture2D" path="res://assets/Arrow.png" id="4_arrow"]
+[ext_resource type="FontFile" path="res://assets/fonts/Poppins-Bold.ttf" id="5_bold"]
+[ext_resource type="FontFile" path="res://assets/fonts/Poppins-Regular.ttf" id="6_regular"]
+[ext_resource type="FontFile" path="res://assets/fonts/Poppins-ExtraBold.ttf" id="7_extra"]
+[ext_resource type="FontFile" path="res://assets/fonts/ApexMk3-Medium.otf" id="8_apex"]
+[ext_resource type="Texture2D" path="res://assets/No0.png" id="no0"]
+[ext_resource type="Texture2D" path="res://assets/No1.png" id="no1"]
+[ext_resource type="Texture2D" path="res://assets/No2.png" id="no2"]
+[ext_resource type="Texture2D" path="res://assets/No3.png" id="no3"]
+[ext_resource type="Texture2D" path="res://assets/No4.png" id="no4"]
+[ext_resource type="Texture2D" path="res://assets/No5.png" id="no5"]
+[ext_resource type="Texture2D" path="res://assets/No6.png" id="no6"]
+[ext_resource type="Texture2D" path="res://assets/No7.png" id="no7"]
+[ext_resource type="Texture2D" path="res://assets/No8.png" id="no8"]
+[ext_resource type="Texture2D" path="res://assets/No9.png" id="no9"]
+[ext_resource type="Texture2D" path="res://assets/Kolom Input.png" id="input"]
+[ext_resource type="Texture2D" path="res://assets/Kolom skor.png" id="skor"]
+[ext_resource type="Texture2D" path="res://assets/Kolom koin.png" id="koin"]
+[ext_resource type="Texture2D" path="res://assets/Kesempatan main.png" id="kesempatan"]
+[ext_resource type="Texture2D" path="res://assets/Mulai hitung.png" id="mulai"]
+[ext_resource type="Texture2D" path="res://assets/Ganti angka.png" id="ganti"]
+[ext_resource type="Texture2D" path="res://assets/Alert.png" id="alert"]
+[ext_resource type="Texture2D" path="res://assets/guide_shop_preview.png" id="preview"]
+[ext_resource type="Texture2D" path="res://assets/coin.png" id="coin"]
+[ext_resource type="Texture2D" path="res://assets/Coin.png" id="coinred"]
+[ext_resource type="Texture2D" path="res://assets/Bagi.png" id="op_bagi"]
+[ext_resource type="Texture2D" path="res://assets/Kurang.png" id="op_kurang"]
+[ext_resource type="Texture2D" path="res://assets/Plus.png" id="op_plus"]
+[ext_resource type="Texture2D" path="res://assets/Kali.png" id="op_kali"]
+
+[sub_resource type="AtlasTexture" id="atlas_no0"]
+atlas = ExtResource("no0")
+region = Rect2(5, 0, 115, 125)
+[sub_resource type="AtlasTexture" id="atlas_no1"]
+atlas = ExtResource("no1")
+region = Rect2(0, 0, 115, 125)
+[sub_resource type="AtlasTexture" id="atlas_no2"]
+atlas = ExtResource("no2")
+region = Rect2(0, 0, 115, 125)
+[sub_resource type="AtlasTexture" id="atlas_no3"]
+atlas = ExtResource("no3")
+region = Rect2(0, 0, 115, 125)
+[sub_resource type="AtlasTexture" id="atlas_no4"]
+atlas = ExtResource("no4")
+region = Rect2(0, 0, 115, 125)
+[sub_resource type="AtlasTexture" id="atlas_no5"]
+atlas = ExtResource("no5")
+region = Rect2(0, 0, 115, 125)
+[sub_resource type="AtlasTexture" id="atlas_no6"]
+atlas = ExtResource("no6")
+region = Rect2(0, 0, 115, 125)
+[sub_resource type="AtlasTexture" id="atlas_no7"]
+atlas = ExtResource("no7")
+region = Rect2(0, 0, 115, 125)
+[sub_resource type="AtlasTexture" id="atlas_no8"]
+atlas = ExtResource("no8")
+region = Rect2(0, 0, 115, 125)
+[sub_resource type="AtlasTexture" id="atlas_no9"]
+atlas = ExtResource("no9")
+region = Rect2(0, 0, 115, 125)
+[sub_resource type="AtlasTexture" id="atlas_kesempatan_teal"]
+atlas = ExtResource("kesempatan")
+region = Rect2(0, 0, 440, 70)
+[sub_resource type="AtlasTexture" id="atlas_kesempatan_dark"]
+atlas = ExtResource("kesempatan")
+region = Rect2(0, 83, 440, 70)
+[sub_resource type="StyleBoxFlat" id="sb_tab_active"]
+bg_color = Color(0.698039, 0.054902, 0.066667, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+[sub_resource type="StyleBoxFlat" id="sb_tab_inactive"]
+bg_color = Color(1.000000, 1.000000, 1.000000, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+[sub_resource type="StyleBoxFlat" id="sb_panel_shadow"]
+bg_color = Color(0.098039, 0.164706, 0.164706, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+[sub_resource type="StyleBoxFlat" id="sb_panel_lip"]
+bg_color = Color(0.196078, 0.454902, 0.505882, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+[sub_resource type="StyleBoxFlat" id="sb_panel_teal"]
+bg_color = Color(0.290196, 0.623529, 0.686275, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+[sub_resource type="StyleBoxFlat" id="sb_pill_dark"]
+bg_color = Color(0.196078, 0.454902, 0.505882, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+[sub_resource type="StyleBoxFlat" id="sb_pill_red"]
+bg_color = Color(0.639216, 0.149020, 0.117647, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+[sub_resource type="StyleBoxFlat" id="sb_badge_dark"]
+bg_color = Color(0.329412, 0.047059, 0.023529, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+[sub_resource type="StyleBoxFlat" id="sb_stage_purple"]
+bg_color = Color(0.529412, 0.101961, 0.592157, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+[sub_resource type="StyleBoxFlat" id="sb_pill_50"]
+bg_color = Color(0.290196, 0.623529, 0.686275, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+[sub_resource type="StyleBoxFlat" id="sb_pill_51"]
+bg_color = Color(0.698039, 0.054902, 0.066667, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+[sub_resource type="StyleBoxFlat" id="sb_pill_52"]
+bg_color = Color(0.054902, 0.635294, 0.698039, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+[sub_resource type="StyleBoxFlat" id="sb_pill_53"]
+bg_color = Color(0.698039, 0.690196, 0.054902, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+[sub_resource type="StyleBoxFlat" id="sb_coin_shadow"]
+bg_color = Color(0.486275, 0.019608, 0.023529, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+[sub_resource type="StyleBoxFlat" id="sb_coin_body"]
+bg_color = Color(1.000000, 1.000000, 1.000000, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+[sub_resource type="StyleBoxEmpty" id="sb_empty"]
+
+[sub_resource type="StyleBoxFlat" id="sb_back_hover"]
+bg_color = Color(0.698039, 0.054902, 0.066667, 0.07)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+anti_aliasing = true
+
+[sub_resource type="StyleBoxFlat" id="sb_back_pressed"]
+bg_color = Color(0.698039, 0.054902, 0.066667, 0.13)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+anti_aliasing = true
+
+[node name="GuideScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+script = ExtResource("1_guide")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1600
+offset_bottom = 1200
+mouse_filter = 2
+texture = ExtResource("3_bg")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Pages" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1600
+offset_bottom = 1200
+mouse_filter = 2
+
+[node name="PageBilangan" type="Control" parent="Pages"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1600
+offset_bottom = 1200
+mouse_filter = 2
+
+[node name="PageFungsi" type="Control" parent="Pages"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1600
+offset_bottom = 1200
+mouse_filter = 2
+visible = false
+
+[node name="PageResolve" type="Control" parent="Pages"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1600
+offset_bottom = 1200
+mouse_filter = 2
+visible = false
+
+[node name="PageShop" type="Control" parent="Pages"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1600
+offset_bottom = 1200
+mouse_filter = 2
+visible = false
+
+[node name="PageRonde" type="Control" parent="Pages"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1600
+offset_bottom = 1200
+mouse_filter = 2
+visible = false
+
+[node name="HeadingAngka" type="Label" parent="Pages/PageBilangan"]
+layout_mode = 0
+offset_left = 60
+offset_top = 366
+offset_right = 620
+offset_bottom = 400
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.000000, 1.000000, 1.000000, 1)
+theme_override_fonts/font = ExtResource("5_bold")
+theme_override_font_sizes/font_size = 20
+text = "ANGKA/ BILANGAN"
+
+[node name="Number0" type="TextureRect" parent="Pages/PageBilangan"]
+layout_mode = 0
+offset_left = 60
+offset_top = 429
+offset_right = 175
+offset_bottom = 549
+mouse_filter = 2
+texture = SubResource("atlas_no0")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Number1" type="TextureRect" parent="Pages/PageBilangan"]
+layout_mode = 0
+offset_left = 175
+offset_top = 429
+offset_right = 290
+offset_bottom = 549
+mouse_filter = 2
+texture = SubResource("atlas_no1")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Number2" type="TextureRect" parent="Pages/PageBilangan"]
+layout_mode = 0
+offset_left = 290
+offset_top = 429
+offset_right = 405
+offset_bottom = 549
+mouse_filter = 2
+texture = SubResource("atlas_no2")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Number3" type="TextureRect" parent="Pages/PageBilangan"]
+layout_mode = 0
+offset_left = 405
+offset_top = 429
+offset_right = 520
+offset_bottom = 549
+mouse_filter = 2
+texture = SubResource("atlas_no3")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Number4" type="TextureRect" parent="Pages/PageBilangan"]
+layout_mode = 0
+offset_left = 520
+offset_top = 429
+offset_right = 635
+offset_bottom = 549
+mouse_filter = 2
+texture = SubResource("atlas_no4")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Number5" type="TextureRect" parent="Pages/PageBilangan"]
+layout_mode = 0
+offset_left = 635
+offset_top = 429
+offset_right = 750
+offset_bottom = 549
+mouse_filter = 2
+texture = SubResource("atlas_no5")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Number6" type="TextureRect" parent="Pages/PageBilangan"]
+layout_mode = 0
+offset_left = 750
+offset_top = 429
+offset_right = 865
+offset_bottom = 549
+mouse_filter = 2
+texture = SubResource("atlas_no6")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Number7" type="TextureRect" parent="Pages/PageBilangan"]
+layout_mode = 0
+offset_left = 865
+offset_top = 429
+offset_right = 980
+offset_bottom = 549
+mouse_filter = 2
+texture = SubResource("atlas_no7")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Number8" type="TextureRect" parent="Pages/PageBilangan"]
+layout_mode = 0
+offset_left = 980
+offset_top = 429
+offset_right = 1095
+offset_bottom = 549
+mouse_filter = 2
+texture = SubResource("atlas_no8")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Number9" type="TextureRect" parent="Pages/PageBilangan"]
+layout_mode = 0
+offset_left = 1095
+offset_top = 429
+offset_right = 1210
+offset_bottom = 549
+mouse_filter = 2
+texture = SubResource("atlas_no9")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="AngkaDesc" type="Label" parent="Pages/PageBilangan"]
+layout_mode = 0
+offset_left = 60
+offset_top = 579
+offset_right = 1160
+offset_bottom = 611
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.000000, 1.000000, 1.000000, 1)
+theme_override_fonts/font = ExtResource("6_regular")
+theme_override_font_sizes/font_size = 20
+text = "Setiap angka memiliki nilai yang berbeda."
+
+[node name="HeadingOperand" type="Label" parent="Pages/PageBilangan"]
+layout_mode = 0
+offset_left = 60
+offset_top = 628
+offset_right = 620
+offset_bottom = 662
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.000000, 1.000000, 1.000000, 1)
+theme_override_fonts/font = ExtResource("5_bold")
+theme_override_font_sizes/font_size = 20
+text = "OPERAND / OPERATOR"
+
+[node name="OpBagi" type="TextureRect" parent="Pages/PageBilangan"]
+layout_mode = 0
+offset_left = 60
+offset_top = 706
+offset_right = 165
+offset_bottom = 762
+mouse_filter = 2
+texture = ExtResource("op_bagi")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="OpKurang" type="TextureRect" parent="Pages/PageBilangan"]
+layout_mode = 0
+offset_left = 187
+offset_top = 706
+offset_right = 292
+offset_bottom = 762
+mouse_filter = 2
+texture = ExtResource("op_kurang")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="OpPlus" type="TextureRect" parent="Pages/PageBilangan"]
+layout_mode = 0
+offset_left = 314
+offset_top = 706
+offset_right = 419
+offset_bottom = 762
+mouse_filter = 2
+texture = ExtResource("op_plus")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="OpKali" type="TextureRect" parent="Pages/PageBilangan"]
+layout_mode = 0
+offset_left = 441
+offset_top = 706
+offset_right = 546
+offset_bottom = 762
+mouse_filter = 2
+texture = ExtResource("op_kali")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="OperandDesc" type="Label" parent="Pages/PageBilangan"]
+layout_mode = 0
+offset_left = 60
+offset_top = 812
+offset_right = 1180
+offset_bottom = 1002
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.000000, 1.000000, 1.000000, 1)
+theme_override_fonts/font = ExtResource("6_regular")
+theme_override_font_sizes/font_size = 20
+theme_override_constants/line_spacing = 2
+text = "Operand digunakan menjalankan operasi tertentu pada angka untuk menghasilkan nilai\n\"+\" Digunakan untuk pertambahan nilai fungsi\n\"-\" Digunakan untuk mengurangi nilai target\n\"×\" Digunakan untuk perkalian nilai fungsi\n\"÷\" Digunakan untuk membagi nilai target"
+
+[node name="HeadingFungsi" type="Label" parent="Pages/PageFungsi"]
+layout_mode = 0
+offset_left = 60
+offset_top = 348
+offset_right = 460
+offset_bottom = 374
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.000000, 1.000000, 1.000000, 1)
+theme_override_fonts/font = ExtResource("5_bold")
+theme_override_font_sizes/font_size = 20
+text = "FUNGSI"
+
+[node name="InputPanel" type="TextureRect" parent="Pages/PageFungsi"]
+layout_mode = 0
+offset_left = 66
+offset_top = 400
+offset_right = 623
+offset_bottom = 501
+mouse_filter = 2
+texture = ExtResource("input")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="InputValue" type="Label" parent="Pages/PageFungsi/InputPanel"]
+layout_mode = 0
+offset_left = 450
+offset_top = 26
+offset_right = 530
+offset_bottom = 78
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.000000, 1.000000, 1.000000, 1)
+theme_override_fonts/font = ExtResource("8_apex")
+theme_override_font_sizes/font_size = 28
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FungsiDesc" type="Label" parent="Pages/PageFungsi"]
+layout_mode = 0
+offset_left = 60
+offset_top = 527
+offset_right = 1180
+offset_bottom = 603
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.000000, 1.000000, 1.000000, 1)
+theme_override_fonts/font = ExtResource("6_regular")
+theme_override_font_sizes/font_size = 20
+theme_override_constants/line_spacing = 2
+text = "Fungsi merupakan tempat dimana player dapat memasukan angka dan operand untuk\nmenghasilkan nilai yang akan dibandingkan dengan nilai target."
+
+[node name="HeadingTarget" type="Label" parent="Pages/PageFungsi"]
+layout_mode = 0
+offset_left = 60
+offset_top = 629
+offset_right = 460
+offset_bottom = 655
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.000000, 1.000000, 1.000000, 1)
+theme_override_fonts/font = ExtResource("5_bold")
+theme_override_font_sizes/font_size = 20
+text = "TARGET"
+
+[node name="TargetPanel" type="TextureRect" parent="Pages/PageFungsi"]
+layout_mode = 0
+offset_left = 62
+offset_top = 702
+offset_right = 731
+offset_bottom = 832
+mouse_filter = 2
+texture = ExtResource("skor")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="BossTag" type="Label" parent="Pages/PageFungsi/TargetPanel"]
+layout_mode = 0
+offset_left = 407
+offset_top = 13
+offset_right = 484
+offset_bottom = 41
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.000000, 1.000000, 1.000000, 1)
+theme_override_fonts/font = ExtResource("5_bold")
+theme_override_font_sizes/font_size = 20
+text = "Boss 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BossName" type="Label" parent="Pages/PageFungsi/TargetPanel"]
+layout_mode = 0
+offset_left = 492
+offset_top = 15
+offset_right = 602
+offset_bottom = 45
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.698039, 0.054902, 0.066667, 1)
+theme_override_fonts/font = ExtResource("5_bold")
+theme_override_font_sizes/font_size = 22
+text = "Arlott"
+
+[node name="ScoreValue" type="Label" parent="Pages/PageFungsi/TargetPanel"]
+layout_mode = 0
+offset_left = 200
+offset_top = 50
+offset_right = 280
+offset_bottom = 96
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.000000, 1.000000, 1.000000, 1)
+theme_override_fonts/font = ExtResource("5_bold")
+theme_override_font_sizes/font_size = 28
+text = "0"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="TargetValue" type="Label" parent="Pages/PageFungsi/TargetPanel"]
+layout_mode = 0
+offset_left = 535
+offset_top = 53
+offset_right = 613
+offset_bottom = 91
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.000000, 1.000000, 1.000000, 1)
+theme_override_fonts/font = ExtResource("8_apex")
+theme_override_font_sizes/font_size = 30
+text = "550"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TargetDesc" type="Label" parent="Pages/PageFungsi"]
+layout_mode = 0
+offset_left = 60
+offset_top = 898
+offset_right = 1410
+offset_bottom = 974
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.000000, 1.000000, 1.000000, 1)
+theme_override_fonts/font = ExtResource("6_regular")
+theme_override_font_sizes/font_size = 20
+theme_override_constants/line_spacing = 2
+text = "Untuk memenangkan ronde, player akan dihadapkan dengan target yang memiliki nilai target. Nilai tersebut harus\ndibandingkan dengan nilai fungsi yang dihasilkan oleh player."
+
+[node name="HeadingResolve" type="Label" parent="Pages/PageResolve"]
+layout_mode = 0
+offset_left = 60
+offset_top = 385
+offset_right = 960
+offset_bottom = 419
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.000000, 1.000000, 1.000000, 1)
+theme_override_fonts/font = ExtResource("5_bold")
+theme_override_font_sizes/font_size = 20
+text = "RESOLVE / KESEMPATAN MAIN"
+
+[node name="ResolveBar" type="TextureRect" parent="Pages/PageResolve"]
+layout_mode = 0
+offset_left = 66
+offset_top = 489
+offset_right = 580
+offset_bottom = 567
+mouse_filter = 2
+texture = SubResource("atlas_kesempatan_teal")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="ResolveValue" type="Label" parent="Pages/PageResolve/ResolveBar"]
+layout_mode = 0
+offset_left = 345
+offset_top = 0
+offset_right = 485
+offset_bottom = 78
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.000000, 1.000000, 1.000000, 1)
+theme_override_fonts/font = ExtResource("5_bold")
+theme_override_font_sizes/font_size = 28
+text = "2"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="MulaiHitung" type="TextureRect" parent="Pages/PageResolve"]
+layout_mode = 0
+offset_left = 633
+offset_top = 422
+offset_right = 706
+offset_bottom = 557
+mouse_filter = 2
+texture = ExtResource("mulai")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="ResolveDesc" type="Label" parent="Pages/PageResolve"]
+layout_mode = 0
+offset_left = 60
+offset_top = 598
+offset_right = 1210
+offset_bottom = 628
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.000000, 1.000000, 1.000000, 1)
+theme_override_fonts/font = ExtResource("6_regular")
+theme_override_font_sizes/font_size = 20
+text = "Resolve memperlihatkan kesempatan player melakukan operasi fungsi."
+
+[node name="HeadingDiscard" type="Label" parent="Pages/PageResolve"]
+layout_mode = 0
+offset_left = 60
+offset_top = 714
+offset_right = 1010
+offset_bottom = 748
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.000000, 1.000000, 1.000000, 1)
+theme_override_fonts/font = ExtResource("5_bold")
+theme_override_font_sizes/font_size = 20
+text = "DISCARD / KESEMPATAN GANTI ANGKA"
+
+[node name="DiscardBar" type="TextureRect" parent="Pages/PageResolve"]
+layout_mode = 0
+offset_left = 66
+offset_top = 804
+offset_right = 572
+offset_bottom = 884
+mouse_filter = 2
+texture = SubResource("atlas_kesempatan_dark")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="DiscardValue" type="Label" parent="Pages/PageResolve/DiscardBar"]
+layout_mode = 0
+offset_left = 334
+offset_top = 0
+offset_right = 474
+offset_bottom = 80
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.000000, 1.000000, 1.000000, 1)
+theme_override_fonts/font = ExtResource("5_bold")
+theme_override_font_sizes/font_size = 28
+text = "3"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="GantiAngka" type="TextureRect" parent="Pages/PageResolve"]
+layout_mode = 0
+offset_left = 631
+offset_top = 757
+offset_right = 717
+offset_bottom = 900
+mouse_filter = 2
+texture = ExtResource("ganti")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="DiscardDesc" type="Label" parent="Pages/PageResolve"]
+layout_mode = 0
+offset_left = 60
+offset_top = 957
+offset_right = 1210
+offset_bottom = 987
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.000000, 1.000000, 1.000000, 1)
+theme_override_fonts/font = ExtResource("6_regular")
+theme_override_font_sizes/font_size = 20
+text = "Discard memperlihatkan kesempatan player melakukan pergantian angka."
+
+[node name="HeadingShop" type="Label" parent="Pages/PageShop"]
+layout_mode = 0
+offset_left = 60
+offset_top = 358
+offset_right = 460
+offset_bottom = 384
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.000000, 1.000000, 1.000000, 1)
+theme_override_fonts/font = ExtResource("5_bold")
+theme_override_font_sizes/font_size = 20
+text = "SHOP"
+
+[node name="ShopPreview" type="TextureRect" parent="Pages/PageShop"]
+layout_mode = 0
+offset_left = 62
+offset_top = 397
+offset_right = 347
+offset_bottom = 727
+mouse_filter = 2
+texture = ExtResource("preview")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="ShopDesc" type="Label" parent="Pages/PageShop"]
+layout_mode = 0
+offset_left = 60
+offset_top = 738
+offset_right = 1480
+offset_bottom = 768
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.000000, 1.000000, 1.000000, 1)
+theme_override_fonts/font = ExtResource("6_regular")
+theme_override_font_sizes/font_size = 20
+text = "Shop menyediakan item aktif , item sekali pakai, operand, dan pack angka yang dapat dibeli player."
+
+[node name="HeadingKoin" type="Label" parent="Pages/PageShop"]
+layout_mode = 0
+offset_left = 60
+offset_top = 819
+offset_right = 460
+offset_bottom = 845
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.000000, 1.000000, 1.000000, 1)
+theme_override_fonts/font = ExtResource("5_bold")
+theme_override_font_sizes/font_size = 20
+text = "KOIN"
+
+[node name="CoinPanel" type="Control" parent="Pages/PageShop"]
+layout_mode = 0
+offset_left = 63
+offset_top = 894
+offset_right = 686
+offset_bottom = 994
+mouse_filter = 2
+
+[node name="Shadow" type="Panel" parent="Pages/PageShop/CoinPanel"]
+layout_mode = 0
+offset_left = -8
+offset_top = -5
+offset_right = 627
+offset_bottom = 105
+mouse_filter = 2
+theme_override_styles/panel = SubResource("sb_coin_shadow")
+
+[node name="Body" type="Panel" parent="Pages/PageShop/CoinPanel"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 623
+offset_bottom = 100
+mouse_filter = 2
+theme_override_styles/panel = SubResource("sb_coin_body")
+
+[node name="CoinTitle" type="Label" parent="Pages/PageShop/CoinPanel"]
+layout_mode = 0
+offset_left = 30
+offset_top = 12
+offset_right = 330
+offset_bottom = 48
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.360784, 0.000000, 0.000000, 1)
+theme_override_fonts/font = ExtResource("5_bold")
+theme_override_font_sizes/font_size = 24
+text = "Koin kamu"
+
+[node name="CoinIcon" type="TextureRect" parent="Pages/PageShop/CoinPanel"]
+layout_mode = 0
+offset_left = 20
+offset_top = 50
+offset_right = 52
+offset_bottom = 82
+mouse_filter = 2
+texture = ExtResource("coinred")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="CoinValue" type="Label" parent="Pages/PageShop/CoinPanel"]
+layout_mode = 0
+offset_left = 64
+offset_top = 40
+offset_right = 184
+offset_bottom = 92
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.360784, 0.000000, 0.000000, 1)
+theme_override_fonts/font = ExtResource("8_apex")
+theme_override_font_sizes/font_size = 40
+text = "10"
+
+[node name="KoinDesc" type="Label" parent="Pages/PageShop"]
+layout_mode = 0
+offset_left = 60
+offset_top = 1028
+offset_right = 1480
+offset_bottom = 1058
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.000000, 1.000000, 1.000000, 1)
+theme_override_fonts/font = ExtResource("6_regular")
+theme_override_font_sizes/font_size = 20
+text = "Koin didapat dari memenangkan ronde peemainan, koin digunakan untuk membeli item dalam shop."
+
+[node name="HeadingRonde" type="Label" parent="Pages/PageRonde"]
+layout_mode = 0
+offset_left = 60
+offset_top = 353
+offset_right = 660
+offset_bottom = 387
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.000000, 1.000000, 1.000000, 1)
+theme_override_fonts/font = ExtResource("5_bold")
+theme_override_font_sizes/font_size = 20
+text = "ROUND / RONDE"
+
+[node name="NpcPanel" type="Control" parent="Pages/PageRonde"]
+layout_mode = 0
+offset_left = 60
+offset_top = 423
+offset_right = 568
+offset_bottom = 616
+mouse_filter = 2
+
+[node name="Shadow" type="Panel" parent="Pages/PageRonde/NpcPanel"]
+layout_mode = 0
+offset_left = -5
+offset_top = -5
+offset_right = 513
+offset_bottom = 201
+mouse_filter = 2
+theme_override_styles/panel = SubResource("sb_panel_shadow")
+
+[node name="Lip" type="Panel" parent="Pages/PageRonde/NpcPanel"]
+layout_mode = 0
+offset_left = -1
+offset_top = -2
+offset_right = 509
+offset_bottom = 198
+mouse_filter = 2
+theme_override_styles/panel = SubResource("sb_panel_lip")
+
+[node name="Body" type="Panel" parent="Pages/PageRonde/NpcPanel"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 508
+offset_bottom = 193
+mouse_filter = 2
+theme_override_styles/panel = SubResource("sb_panel_teal")
+
+[node name="PillNpc" type="Panel" parent="Pages/PageRonde/NpcPanel"]
+layout_mode = 0
+offset_left = 25
+offset_top = 25
+offset_right = 152
+offset_bottom = 57
+mouse_filter = 2
+theme_override_styles/panel = SubResource("sb_pill_dark")
+
+[node name="PillNpcText" type="Label" parent="Pages/PageRonde/NpcPanel/PillNpc"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 127
+offset_bottom = 32
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.000000, 1.000000, 1.000000, 1)
+theme_override_fonts/font = ExtResource("5_bold")
+theme_override_font_sizes/font_size = 18
+text = "NPC"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PillClass" type="Panel" parent="Pages/PageRonde/NpcPanel"]
+layout_mode = 0
+offset_left = 159
+offset_top = 25
+offset_right = 229
+offset_bottom = 57
+mouse_filter = 2
+theme_override_styles/panel = SubResource("sb_pill_red")
+
+[node name="PillClassText" type="Label" parent="Pages/PageRonde/NpcPanel/PillClass"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 70
+offset_bottom = 32
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.000000, 1.000000, 1.000000, 1)
+theme_override_fonts/font = ExtResource("5_bold")
+theme_override_font_sizes/font_size = 16
+text = "HELAS 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Badge" type="Panel" parent="Pages/PageRonde/NpcPanel"]
+layout_mode = 0
+offset_left = 443
+offset_top = 25
+offset_right = 477
+offset_bottom = 59
+mouse_filter = 2
+theme_override_styles/panel = SubResource("sb_badge_dark")
+
+[node name="BadgeText" type="Label" parent="Pages/PageRonde/NpcPanel/Badge"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 34
+offset_bottom = 34
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.000000, 1.000000, 1.000000, 1)
+theme_override_fonts/font = ExtResource("5_bold")
+theme_override_font_sizes/font_size = 18
+text = "1/3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Alert" type="TextureRect" parent="Pages/PageRonde/NpcPanel"]
+layout_mode = 0
+offset_left = 25
+offset_top = 60
+offset_right = 49
+offset_bottom = 85
+mouse_filter = 2
+texture = ExtResource("alert")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Message" type="Label" parent="Pages/PageRonde/NpcPanel"]
+layout_mode = 0
+offset_left = 56
+offset_top = 58
+offset_right = 486
+offset_bottom = 110
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.000000, 1.000000, 1.000000, 1)
+theme_override_fonts/font = ExtResource("6_regular")
+theme_override_font_sizes/font_size = 20
+text = "Kalahkan seluruh npc untuk melawan boss!"
+
+[node name="Stage" type="Panel" parent="Pages/PageRonde/NpcPanel"]
+layout_mode = 0
+offset_left = 26
+offset_top = 141
+offset_right = 116
+offset_bottom = 175
+mouse_filter = 2
+theme_override_styles/panel = SubResource("sb_stage_purple")
+
+[node name="StageText" type="Label" parent="Pages/PageRonde/NpcPanel/Stage"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 90
+offset_bottom = 34
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.000000, 1.000000, 1.000000, 1)
+theme_override_fonts/font = ExtResource("5_bold")
+theme_override_font_sizes/font_size = 17
+text = "STAGE 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StageBadge" type="Panel" parent="Pages/PageRonde/NpcPanel"]
+layout_mode = 0
+offset_left = 443
+offset_top = 141
+offset_right = 477
+offset_bottom = 175
+mouse_filter = 2
+theme_override_styles/panel = SubResource("sb_pill_dark")
+
+[node name="StageBadgeText" type="Label" parent="Pages/PageRonde/NpcPanel/StageBadge"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 34
+offset_bottom = 34
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.000000, 1.000000, 1.000000, 1)
+theme_override_fonts/font = ExtResource("5_bold")
+theme_override_font_sizes/font_size = 18
+text = "1/4"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RondeDesc" type="Label" parent="Pages/PageRonde"]
+layout_mode = 0
+offset_left = 60
+offset_top = 657
+offset_right = 1310
+offset_bottom = 687
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.000000, 1.000000, 1.000000, 1)
+theme_override_fonts/font = ExtResource("6_regular")
+theme_override_font_sizes/font_size = 20
+text = "Terdapat 3 ronde yang perlu dimenangkan oleh player untuk lanjut melawan boss."
+
+[node name="HeadingBoss" type="Label" parent="Pages/PageRonde"]
+layout_mode = 0
+offset_left = 60
+offset_top = 771
+offset_right = 460
+offset_bottom = 797
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.000000, 1.000000, 1.000000, 1)
+theme_override_fonts/font = ExtResource("5_bold")
+theme_override_font_sizes/font_size = 20
+text = "BOSS"
+
+[node name="BossPanel" type="Control" parent="Pages/PageRonde"]
+layout_mode = 0
+offset_left = 65
+offset_top = 834
+offset_right = 608
+offset_bottom = 1040
+mouse_filter = 2
+
+[node name="Shadow" type="Panel" parent="Pages/PageRonde/BossPanel"]
+layout_mode = 0
+offset_left = -5
+offset_top = -5
+offset_right = 548
+offset_bottom = 215
+mouse_filter = 2
+theme_override_styles/panel = SubResource("sb_panel_shadow")
+
+[node name="Lip" type="Panel" parent="Pages/PageRonde/BossPanel"]
+layout_mode = 0
+offset_left = -1
+offset_top = -2
+offset_right = 544
+offset_bottom = 212
+mouse_filter = 2
+theme_override_styles/panel = SubResource("sb_panel_lip")
+
+[node name="Body" type="Panel" parent="Pages/PageRonde/BossPanel"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 543
+offset_bottom = 206
+mouse_filter = 2
+theme_override_styles/panel = SubResource("sb_panel_teal")
+
+[node name="PillBoss" type="Panel" parent="Pages/PageRonde/BossPanel"]
+layout_mode = 0
+offset_left = 27
+offset_top = 26
+offset_right = 163
+offset_bottom = 61
+mouse_filter = 2
+theme_override_styles/panel = SubResource("sb_pill_dark")
+
+[node name="PillBossText" type="Label" parent="Pages/PageRonde/BossPanel/PillBoss"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 136
+offset_bottom = 35
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.000000, 1.000000, 1.000000, 1)
+theme_override_fonts/font = ExtResource("5_bold")
+theme_override_font_sizes/font_size = 17
+text = "BOSS RONDE 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PillEnemy" type="Panel" parent="Pages/PageRonde/BossPanel"]
+layout_mode = 0
+offset_left = 170
+offset_top = 26
+offset_right = 245
+offset_bottom = 61
+mouse_filter = 2
+theme_override_styles/panel = SubResource("sb_pill_red")
+
+[node name="PillEnemyText" type="Label" parent="Pages/PageRonde/BossPanel/PillEnemy"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 75
+offset_bottom = 35
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.000000, 1.000000, 1.000000, 1)
+theme_override_fonts/font = ExtResource("5_bold")
+theme_override_font_sizes/font_size = 16
+text = "ARLOTT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Badge" type="Panel" parent="Pages/PageRonde/BossPanel"]
+layout_mode = 0
+offset_left = 473
+offset_top = 26
+offset_right = 510
+offset_bottom = 61
+mouse_filter = 2
+theme_override_styles/panel = SubResource("sb_badge_dark")
+
+[node name="BadgeText" type="Label" parent="Pages/PageRonde/BossPanel/Badge"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 37
+offset_bottom = 35
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.000000, 1.000000, 1.000000, 1)
+theme_override_fonts/font = ExtResource("5_bold")
+theme_override_font_sizes/font_size = 18
+text = "1/3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Alert" type="TextureRect" parent="Pages/PageRonde/BossPanel"]
+layout_mode = 0
+offset_left = 24
+offset_top = 62
+offset_right = 48
+offset_bottom = 87
+mouse_filter = 2
+texture = ExtResource("alert")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Message" type="Label" parent="Pages/PageRonde/BossPanel"]
+layout_mode = 0
+offset_left = 58
+offset_top = 61
+offset_right = 464
+offset_bottom = 112
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.000000, 1.000000, 1.000000, 1)
+theme_override_fonts/font = ExtResource("6_regular")
+theme_override_font_sizes/font_size = 18
+theme_override_constants/line_spacing = 3
+text = "Boss akan menyerang setiap 5 detik dan melarang kamu\nmenggunakan salah satu angka!"
+
+[node name="Stage" type="Panel" parent="Pages/PageRonde/BossPanel"]
+layout_mode = 0
+offset_left = 28
+offset_top = 150
+offset_right = 125
+offset_bottom = 187
+mouse_filter = 2
+theme_override_styles/panel = SubResource("sb_stage_purple")
+
+[node name="StageText" type="Label" parent="Pages/PageRonde/BossPanel/Stage"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 97
+offset_bottom = 37
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.000000, 1.000000, 1.000000, 1)
+theme_override_fonts/font = ExtResource("5_bold")
+theme_override_font_sizes/font_size = 18
+text = "STAGE 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StageBadge" type="Panel" parent="Pages/PageRonde/BossPanel"]
+layout_mode = 0
+offset_left = 474
+offset_top = 150
+offset_right = 510
+offset_bottom = 187
+mouse_filter = 2
+theme_override_styles/panel = SubResource("sb_pill_dark")
+
+[node name="StageBadgeText" type="Label" parent="Pages/PageRonde/BossPanel/StageBadge"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 36
+offset_bottom = 37
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.000000, 1.000000, 1.000000, 1)
+theme_override_fonts/font = ExtResource("5_bold")
+theme_override_font_sizes/font_size = 18
+text = "1/4"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BossDesc" type="Label" parent="Pages/PageRonde"]
+layout_mode = 0
+offset_left = 60
+offset_top = 1070
+offset_right = 1480
+offset_bottom = 1146
+mouse_filter = 2
+theme_override_colors/font_color = Color(1.000000, 1.000000, 1.000000, 1)
+theme_override_fonts/font = ExtResource("6_regular")
+theme_override_font_sizes/font_size = 20
+theme_override_constants/line_spacing = 2
+text = "Setelah melawan 3 ronde npc, player akan melawan boss dimana boss tersebut mempunyai gimmick yang\nberbeda untuk menyusahkan player memenangkan."
+
+[node name="Tabs" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1600
+offset_bottom = 1200
+mouse_filter = 2
+
+[node name="TabBilangan" type="Button" parent="Tabs"]
+layout_mode = 0
+offset_left = 60
+offset_top = 256
+offset_right = 260
+offset_bottom = 305
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1.000000, 1.000000, 1.000000, 1)
+theme_override_colors/font_hover_color = Color(1.000000, 1.000000, 1.000000, 1)
+theme_override_colors/font_pressed_color = Color(1.000000, 1.000000, 1.000000, 1)
+theme_override_colors/font_focus_color = Color(1.000000, 1.000000, 1.000000, 1)
+theme_override_fonts/font = ExtResource("5_bold")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("sb_tab_active")
+theme_override_styles/hover = SubResource("sb_tab_active")
+theme_override_styles/pressed = SubResource("sb_tab_active")
+theme_override_styles/focus = SubResource("sb_tab_active")
+text = "Bilangan"
+
+[node name="TabFungsi" type="Button" parent="Tabs"]
+layout_mode = 0
+offset_left = 286
+offset_top = 256
+offset_right = 485
+offset_bottom = 305
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.698039, 0.054902, 0.066667, 1)
+theme_override_colors/font_hover_color = Color(0.698039, 0.054902, 0.066667, 1)
+theme_override_colors/font_pressed_color = Color(0.698039, 0.054902, 0.066667, 1)
+theme_override_colors/font_focus_color = Color(0.698039, 0.054902, 0.066667, 1)
+theme_override_fonts/font = ExtResource("5_bold")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("sb_tab_inactive")
+theme_override_styles/hover = SubResource("sb_tab_inactive")
+theme_override_styles/pressed = SubResource("sb_tab_inactive")
+theme_override_styles/focus = SubResource("sb_tab_inactive")
+text = "Fungsi"
+
+[node name="TabResolve" type="Button" parent="Tabs"]
+layout_mode = 0
+offset_left = 511
+offset_top = 256
+offset_right = 711
+offset_bottom = 305
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.698039, 0.054902, 0.066667, 1)
+theme_override_colors/font_hover_color = Color(0.698039, 0.054902, 0.066667, 1)
+theme_override_colors/font_pressed_color = Color(0.698039, 0.054902, 0.066667, 1)
+theme_override_colors/font_focus_color = Color(0.698039, 0.054902, 0.066667, 1)
+theme_override_fonts/font = ExtResource("5_bold")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("sb_tab_inactive")
+theme_override_styles/hover = SubResource("sb_tab_inactive")
+theme_override_styles/pressed = SubResource("sb_tab_inactive")
+theme_override_styles/focus = SubResource("sb_tab_inactive")
+text = "Resolve"
+
+[node name="TabShop" type="Button" parent="Tabs"]
+layout_mode = 0
+offset_left = 739
+offset_top = 256
+offset_right = 937
+offset_bottom = 305
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.698039, 0.054902, 0.066667, 1)
+theme_override_colors/font_hover_color = Color(0.698039, 0.054902, 0.066667, 1)
+theme_override_colors/font_pressed_color = Color(0.698039, 0.054902, 0.066667, 1)
+theme_override_colors/font_focus_color = Color(0.698039, 0.054902, 0.066667, 1)
+theme_override_fonts/font = ExtResource("5_bold")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("sb_tab_inactive")
+theme_override_styles/hover = SubResource("sb_tab_inactive")
+theme_override_styles/pressed = SubResource("sb_tab_inactive")
+theme_override_styles/focus = SubResource("sb_tab_inactive")
+text = "Shop"
+
+[node name="TabRonde" type="Button" parent="Tabs"]
+layout_mode = 0
+offset_left = 964
+offset_top = 256
+offset_right = 1162
+offset_bottom = 305
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.698039, 0.054902, 0.066667, 1)
+theme_override_colors/font_hover_color = Color(0.698039, 0.054902, 0.066667, 1)
+theme_override_colors/font_pressed_color = Color(0.698039, 0.054902, 0.066667, 1)
+theme_override_colors/font_focus_color = Color(0.698039, 0.054902, 0.066667, 1)
+theme_override_fonts/font = ExtResource("5_bold")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("sb_tab_inactive")
+theme_override_styles/hover = SubResource("sb_tab_inactive")
+theme_override_styles/pressed = SubResource("sb_tab_inactive")
+theme_override_styles/focus = SubResource("sb_tab_inactive")
+text = "Ronde"
+
+[node name="Header" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1600
+offset_bottom = 1200
+mouse_filter = 2
+
+[node name="Banner" type="Control" parent="Header"]
+layout_mode = 0
+offset_left = 60
+offset_top = 65
+offset_right = 1540
+offset_bottom = 213
+mouse_filter = 2
+script = ExtResource("2_dash")
+fill_color = Color(1.000000, 1.000000, 1.000000, 1)
+border_color = Color(0.698039, 0.054902, 0.066667, 1)
+dashed = true
+corner_radius = 20
+border_width = 5.0
+dash_length = 11.0
+gap_length = 7.0
+
+[node name="BackButton" type="Button" parent="Header"]
+layout_mode = 0
+offset_left = 102
+offset_top = 92
+offset_right = 404
+offset_bottom = 186
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("sb_empty")
+theme_override_styles/hover = SubResource("sb_back_hover")
+theme_override_styles/pressed = SubResource("sb_back_pressed")
+theme_override_styles/focus = SubResource("sb_empty")
+
+[node name="Arrow" type="TextureRect" parent="Header/BackButton"]
+layout_mode = 0
+offset_left = 10
+offset_top = 5
+offset_right = 85
+offset_bottom = 91
+mouse_filter = 2
+texture = ExtResource("4_arrow")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="BackText" type="Label" parent="Header/BackButton"]
+layout_mode = 0
+offset_left = 130
+offset_top = 24
+offset_right = 370
+offset_bottom = 74
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.698039, 0.054902, 0.066667, 1)
+theme_override_fonts/font = ExtResource("5_bold")
+theme_override_font_sizes/font_size = 35
+text = "Kembali"
+
+[node name="GuideTitle" type="Label" parent="Header"]
+layout_mode = 0
+offset_left = 1100
+offset_top = 89
+offset_right = 1473
+offset_bottom = 169
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.360784, 0.000000, 0.000000, 1)
+theme_override_fonts/font = ExtResource("7_extra")
+theme_override_font_sizes/font_size = 64
+text = "Guide"
+horizontal_alignment = 2
