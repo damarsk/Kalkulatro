@@ -11,7 +11,7 @@ var _current_track: AudioStreamWAV
 func _ready() -> void:
 	_player = AudioStreamPlayer.new()
 	_player.name = "MusicPlayer"
-	_player.bus = "Master"
+	_player.bus = "Music"
 	_player.process_mode = Node.PROCESS_MODE_ALWAYS
 	_player.finished.connect(_on_track_finished)
 	add_child(_player)

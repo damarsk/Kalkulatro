@@ -35,7 +35,7 @@ var permanent_items: Array[String] = [] # item permanen unik, tidak bisa ditumpu
 var item_uses := {}               # berapa kali tiap item sudah dipakai (buat harga yang naik)
 
 # ---------- STATUS RONDE ----------
-var total_score := 0
+var total_score := 0	
 var target_score := 0
 var round_start_target := 0       # HP musuh di awal ronde (batas debuff pembagian)
 var plays_left := 0

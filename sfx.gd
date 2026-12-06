@@ -30,13 +30,24 @@ var _next := 0
 
 
 func _ready() -> void:
+	_ensure_audio_bus("Sfx")
+	_ensure_audio_bus("Music")
 	for i in POOL_SIZE:
 		var player := AudioStreamPlayer.new()
 		player.name = "SfxPlayer%d" % i
-		player.bus = "Master"
+		player.bus = "Sfx"
 		add_child(player)
 		_pool.append(player)
 	get_tree().node_added.connect(_on_node_added)
+
+
+func _ensure_audio_bus(bus_name: String) -> void:
+	var bus_index := AudioServer.get_bus_index(bus_name)
+	if bus_index < 0:
+		AudioServer.add_bus()
+		bus_index = AudioServer.bus_count - 1
+		AudioServer.set_bus_name(bus_index, bus_name)
+	AudioServer.set_bus_send(bus_index, "Master")
 
 
 func play_click() -> void:

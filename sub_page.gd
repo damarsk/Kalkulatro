@@ -33,6 +33,8 @@ const BACK_RECT := Rect2(96, 84, 312, 108)
 const DROPDOWN_RECT := Rect2(613, 949, 449, 60)
 const DROPDOWN_LIST_RECT := Rect2(613, 1017, 449, 120)
 const DISPLAY_OPTIONS := ["Fullscreen", "Windowed"]
+const AUDIO_BUS_NAMES := ["Master", "Sfx", "Music"]
+const AUDIO_SETTINGS_PATH := "user://audio_settings.cfg"
 
 const ROW_X := [60.0, 61.0, 60.0]
 const ROW_TOPS := [352.0, 545.0, 739.0]
@@ -95,6 +97,7 @@ var _bg: Texture2D
 var _hover_id := ""
 var _pressed_id := ""
 var _percent := [100, 100, 100]
+var _audio_settings_dirty := false
 var _fullscreen := false
 var _dropdown_open := false
 var _windowed_size := Vector2i(1280, 960)
@@ -106,6 +109,7 @@ func _ready() -> void:
 	focus_mode = Control.FOCUS_ALL
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_bg = load(BG_PATH)
+	_load_audio_settings()
 	queue_redraw()
 
 
@@ -172,6 +176,8 @@ func _gui_input(event: InputEvent) -> void:
 			_pressed_id = ""
 			if id != "" and id == was_pressed:
 				_activate(id)
+			if was_pressed.begins_with("slider"):
+				_save_audio_settings()
 			queue_redraw()
 			accept_event()
 	elif event is InputEventKey and event.pressed:
@@ -240,7 +246,60 @@ func _set_slider_from_x(index: int, x: float) -> void:
 	var percent := int(round(value * 100.0))
 	if percent != _percent[index]:
 		_percent[index] = percent
+		_apply_audio_percent(index, percent)
+		_audio_settings_dirty = true
 		queue_redraw()
+
+
+func _load_audio_settings() -> void:
+	var config := ConfigFile.new()
+	var loaded := config.load(AUDIO_SETTINGS_PATH) == OK
+	for i in AUDIO_BUS_NAMES.size():
+		var default_percent := _get_audio_bus_percent(i)
+		var percent := default_percent
+		if loaded:
+			percent = clampi(
+				int(config.get_value("audio", AUDIO_BUS_NAMES[i], default_percent)),
+				0,
+				100
+			)
+		_percent[i] = percent
+		_apply_audio_percent(i, percent)
+	_audio_settings_dirty = false
+
+
+func _get_audio_bus_percent(index: int) -> int:
+	var bus_index := AudioServer.get_bus_index(AUDIO_BUS_NAMES[index])
+	if bus_index < 0:
+		return 100
+	if AudioServer.is_bus_mute(bus_index):
+		return 0
+	var linear := db_to_linear(AudioServer.get_bus_volume_db(bus_index))
+	return clampi(int(round(linear * 100.0)), 0, 100)
+
+
+func _apply_audio_percent(index: int, percent: int) -> void:
+	var bus_index := AudioServer.get_bus_index(AUDIO_BUS_NAMES[index])
+	if bus_index < 0:
+		return
+	if percent <= 0:
+		AudioServer.set_bus_mute(bus_index, true)
+		return
+	AudioServer.set_bus_mute(bus_index, false)
+	AudioServer.set_bus_volume_db(bus_index, linear_to_db(float(percent) / 100.0))
+
+
+func _save_audio_settings() -> void:
+	if not _audio_settings_dirty:
+		return
+	var config := ConfigFile.new()
+	for i in AUDIO_BUS_NAMES.size():
+		config.set_value("audio", AUDIO_BUS_NAMES[i], _percent[i])
+	var error := config.save(AUDIO_SETTINGS_PATH)
+	if error != OK:
+		push_warning("Pengaturan volume tidak bisa disimpan: %s" % error_string(error))
+	else:
+		_audio_settings_dirty = false
 
 
 # =========================================================
