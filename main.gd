@@ -97,7 +97,10 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 	_build_ui()
-	menu_panel = _make_overlay(game_title, "MULAI", _on_start_pressed)
+	menu_panel = preload("res://menu_screen.tscn").instantiate()
+	add_child(menu_panel)
+	menu_panel.connect("start_pressed", _on_start_pressed)
+	menu_panel.connect("quit_pressed", _on_quit_pressed)
 	class_panel = _make_overlay("Selamat kamu telah naik kelas !!!", "LANJUT KE SHOP", _open_shop)
 	end_panel = _make_overlay("SELAMAT! Last Boss kalah, kamu LULUS!", "KEMBALI KE MENU", show_menu)
 	lose_panel = _make_overlay("GAME OVER", "KEMBALI KE MENU", show_menu)
@@ -189,6 +192,10 @@ func _on_start_pressed() -> void:
 	_hide_all()
 	game_ui.visible = true
 	_begin_stage()
+
+
+func _on_quit_pressed() -> void:
+	get_tree().quit()
 
 
 func _reset_run_state() -> void:
