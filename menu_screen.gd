@@ -25,6 +25,8 @@ const DESIGN_H := 1200.0
 
 var modal: Control
 var modal_title: Label
+var pages: Array[SubPage] = []
+var current_page: SubPage = null
 
 
 # =========================================================
@@ -193,6 +195,7 @@ func _ready() -> void:
 	_add_title()
 	_add_buttons()
 	_build_modal()
+	_build_pages()
 
 
 func _add_background() -> void:
@@ -223,16 +226,16 @@ func _add_buttons() -> void:
 	main_btn.pressed.connect(_on_main)
 
 	var setting_btn := _add_button("SETTING", Vector2(500, 645), Vector2(600, 149), 24.0, true, OLIVE)
-	setting_btn.pressed.connect(_open_modal.bind("SETTING"))
+	setting_btn.pressed.connect(_open_page.bind(SubPage.Page.SETTING))
 
 	var guide_btn := _add_button("GUIDE", Vector2(488, 832), Vector2(174, 70), 6.0, false, CYAN)
 	guide_btn.pressed.connect(_open_modal.bind("GUIDE"))
 
 	var credit_btn := _add_button("CREDIT", Vector2(713, 832), Vector2(174, 70), 6.0, false, PURPLE)
-	credit_btn.pressed.connect(_open_modal.bind("CREDIT"))
+	credit_btn.pressed.connect(_open_page.bind(SubPage.Page.CREDIT))
 
 	var collect_btn := _add_button("COLLECT", Vector2(938, 832), Vector2(174, 70), 6.0, false, OLIVE)
-	collect_btn.pressed.connect(_open_modal.bind("COLLECT"))
+	collect_btn.pressed.connect(_open_page.bind(SubPage.Page.COLLECTION))
 
 	var quit_btn := _add_button("KELUAR", Vector2(578, 1008), Vector2(450, 99), 22.0, false, RED)
 	quit_btn.pressed.connect(_on_quit)
@@ -325,6 +328,15 @@ func _build_modal() -> void:
 	box.add_child(back)
 
 
+func _build_pages() -> void:
+	for kind in [SubPage.Page.SETTING, SubPage.Page.CREDIT, SubPage.Page.COLLECTION]:
+		var p := SubPage.new()
+		p.visible = false
+		p.back_pressed.connect(_close_page)
+		add_child(p)
+		pages.append(p)
+
+
 # =========================================================
 #  AKSI
 # =========================================================
@@ -334,6 +346,21 @@ func _on_main() -> void:
 
 func _on_quit() -> void:
 	quit_pressed.emit()
+
+
+func _open_page(kind: SubPage.Page) -> void:
+	_close_modal()
+	if current_page != null:
+		current_page.close()
+	current_page = pages[kind]
+	current_page.open(kind)
+	move_child(current_page, get_child_count() - 1)
+
+
+func _close_page() -> void:
+	if current_page != null:
+		current_page.close()
+		current_page = null
 
 
 func _open_modal(title: String) -> void:
@@ -346,6 +373,11 @@ func _close_modal() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if modal.visible and event.is_action_pressed("ui_cancel"):
-		_close_modal()
-		get_viewport().set_input_as_handled()
+	if event.is_action_pressed("ui_cancel"):
+		if current_page != null:
+			if not current_page.try_close_dropdown():
+				_close_page()
+			get_viewport().set_input_as_handled()
+		elif modal.visible:
+			_close_modal()
+			get_viewport().set_input_as_handled()
