@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cjt1b8no27qbb"
-path="res://.godot/imported/UI SHOP.png-bcd9609a4172601d1e47c32c0a1a4491.ctex"
+uid="uid://oihc4n6u5t6e"
+path="res://.godot/imported/voucher.png-986e0b2e6bcf291d8db86d2cc2eb0c2d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/UI SHOP.png"
-dest_files=["res://.godot/imported/UI SHOP.png-bcd9609a4172601d1e47c32c0a1a4491.ctex"]
+source_file="res://assets/voucher.png"
+dest_files=["res://.godot/imported/voucher.png-986e0b2e6bcf291d8db86d2cc2eb0c2d.ctex"]
 
 [params]
 
