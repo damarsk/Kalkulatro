@@ -18,6 +18,11 @@ const FONT_REG := preload("res://assets/fonts/Poppins-Regular.ttf")
 
 const CHAR_TEX := preload("res://assets/shop-keeper.png")
 const COIN_TEX := preload("res://assets/Coin.png")
+const PACK_TEXTURES: Array[Texture2D] = [
+	preload("res://assets/bronze-pack.png"),
+	preload("res://assets/silver-pack.png"),
+	preload("res://assets/diamond-pack.png"),
+]
 const OP_TEX := {
 	"+": preload("res://assets/Plus.png"),
 	"×": preload("res://assets/Kali.png"),
@@ -178,6 +183,8 @@ func _draw_packs() -> void:
 		var rid := "pack:%d" % int(p.get("index", -1))
 		var hovered := _hot == rid
 		_rr(rect, PURPLE.lightened(0.08) if hovered else PURPLE, 14)
+		var pack_texture := PACK_TEXTURES[i % PACK_TEXTURES.size()]
+		draw_texture_rect(pack_texture, _fit_rect(pack_texture.get_size(), rect), false)
 		var sold := bool(p.get("sold", false))
 		if sold:
 			_rr(rect, Color(0, 0, 0, 0.48), 14)
