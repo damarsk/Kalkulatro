@@ -369,6 +369,7 @@ func _on_use_item(id: String) -> void:
 
 
 func _on_round_won() -> void:
+	Bgm.stop()
 	Sfx.play("level-complete")
 	round_over = true
 	busy = true
@@ -404,6 +405,7 @@ func _on_round_won() -> void:
 
 
 func _on_round_lost() -> void:
+	Bgm.stop()
 	Sfx.play("game-over")
 	round_over = true
 	busy = true

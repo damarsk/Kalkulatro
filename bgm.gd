@@ -25,6 +25,11 @@ func play_shop() -> void:
 	_play_track(SHOP_TRACK)
 
 
+func stop() -> void:
+	_current_track = null
+	_player.stop()
+
+
 func _play_track(track: AudioStreamWAV) -> void:
 	# Paksa mode maju/forward walaupun nilai mode import berbeda.
 	track.loop_mode = AudioStreamWAV.LOOP_FORWARD
