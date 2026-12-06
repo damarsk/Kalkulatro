@@ -179,12 +179,14 @@ func _hide_all() -> void:
 
 func show_menu() -> void:
 	_setting_from_pause = false
+	Bgm.play_main()
 	_hide_all()
 	menu_panel.visible = true
 
 
 func _on_start_pressed() -> void:
 	_setting_from_pause = false
+	Bgm.play_main()
 	_build_stages()
 	_reset_run_state()
 	_hide_all()
@@ -418,6 +420,7 @@ func _on_round_lost() -> void:
 func _open_shop() -> void:
 	# HUD permainan di sisi kanan tetap terlihat; panel shop hanya menutupi
 	# sisi kiri layar (lihat shop_screen.gd).
+	Bgm.play_shop()
 	_hide_all()
 	game_ui.visible = true
 	_generate_offers()
@@ -431,6 +434,7 @@ func _on_shop_next() -> void:
 
 
 func _close_shop() -> void:
+	Bgm.play_main()
 	stage_index += 1
 	_hide_all()
 	game_ui.visible = true

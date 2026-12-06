@@ -1008,7 +1008,6 @@ max_lines_visible = 2
 [node name="PauseOverlay" type="Control" parent="." unique_id=1605888924]
 unique_name_in_owner = true
 visible = false
-z_index = 100
 anchors_preset = 0
 offset_right = 1600.0
 offset_bottom = 1200.0
