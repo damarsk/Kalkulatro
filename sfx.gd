@@ -16,10 +16,14 @@ extends Node
 
 ## Ganti path ini dengan suara klik yang lebih pendek kalau sudah ada.
 const CLICK := preload("res://audio/sfx/click.wav")
+const LEVEL_COMPLETE := preload("res://audio/sfx/level-complete.wav")
+const GAME_OVER := preload("res://audio/sfx/game-over.wav")
 
 ## Daftar semua sfx proyek. Tambah entri baru di sini.
 const SFX := {
 	"click": CLICK,
+	"level-complete": LEVEL_COMPLETE,
+	"game-over": GAME_OVER,
 }
 
 const POOL_SIZE := 8        # klik beruntun tidak saling memotong
