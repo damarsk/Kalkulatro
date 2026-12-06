@@ -492,13 +492,13 @@ func _restore_windowed_geometry() -> void:
 		return
 	var target_pos := _windowed_pos
 	if target_pos.x < 0 or target_pos.y < 0:
-		var size := _windowed_size
-		if size.x <= 0 or size.y <= 0:
-			size = DisplayServer.window_get_size()
+		var window_size := _windowed_size
+		if window_size.x <= 0 or window_size.y <= 0:
+			window_size = DisplayServer.window_get_size()
 		var screen := DisplayServer.window_get_current_screen()
 		var screen_pos := DisplayServer.screen_get_position(screen)
 		var screen_size := DisplayServer.screen_get_size(screen)
-		target_pos = screen_pos + (screen_size - size) / 2
+		target_pos = screen_pos + Vector2i((screen_size - window_size) / 2.0)
 	DisplayServer.window_set_position(target_pos)
 
 

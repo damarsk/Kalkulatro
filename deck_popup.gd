@@ -218,7 +218,7 @@ func _draw_summary() -> void:
 func _draw_cards() -> void:
 	for d in 10:
 		var col := d % 5
-		var row := d / 5
+		var row := floori(float(d) / 5.0)
 		var x := GRID_X + float(col) * (CARD_W + CARD_GAP)
 		var y: float = ROW_TOPS[row]
 		var tex: Texture2D = DIGITS[d]

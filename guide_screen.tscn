@@ -1,4 +1,4 @@
-[gd_scene load_steps=61 format=3]
+[gd_scene load_steps=60 format=3]
 
 [ext_resource type="Script" path="res://guide_screen.gd" id="1_guide"]
 [ext_resource type="Script" path="res://dashed_panel.gd" id="2_dash"]
@@ -26,7 +26,6 @@
 [ext_resource type="Texture2D" path="res://assets/Ganti angka.png" id="ganti"]
 [ext_resource type="Texture2D" path="res://assets/Alert.png" id="alert"]
 [ext_resource type="Texture2D" path="res://assets/guide_shop_preview.png" id="preview"]
-[ext_resource type="Texture2D" path="res://assets/coin.png" id="coin"]
 [ext_resource type="Texture2D" path="res://assets/Coin.png" id="coinred"]
 [ext_resource type="Texture2D" path="res://assets/Bagi.png" id="op_bagi"]
 [ext_resource type="Texture2D" path="res://assets/Kurang.png" id="op_kurang"]

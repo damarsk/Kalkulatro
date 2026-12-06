@@ -155,8 +155,8 @@ func _draw_banner() -> void:
 
 func _draw_character() -> void:
 	_rr(CHAR_RECT, DARK_RED, 14)
-	var scale := CHAR_RECT.size.y / CHAR_SRC.size.y
-	var dw := CHAR_SRC.size.x * scale
+	var character_scale := CHAR_RECT.size.y / CHAR_SRC.size.y
+	var dw := CHAR_SRC.size.x * character_scale
 	var dest := Rect2(
 		CHAR_RECT.position.x + (CHAR_RECT.size.x - dw) * 0.5,
 		CHAR_RECT.position.y,
@@ -371,7 +371,7 @@ func _draw_price_bar(bar: Rect2, item: Dictionary, font_size: int) -> void:
 		text, HORIZONTAL_ALIGNMENT_LEFT, -1, fsize, col)
 
 
-func _wrap_lines(text: String, font: Font, size: int, max_width: float) -> Array:
+func _wrap_lines(text: String, font: Font, font_size: int, max_width: float) -> Array:
 	var out: Array = []
 	if text.strip_edges() == "":
 		return out
@@ -379,7 +379,7 @@ func _wrap_lines(text: String, font: Font, size: int, max_width: float) -> Array
 	var cur := ""
 	for w in words:
 		var probe := w if cur == "" else cur + " " + w
-		if font.get_string_size(probe, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x <= max_width:
+		if font.get_string_size(probe, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x <= max_width:
 			cur = probe
 		else:
 			if cur != "":

@@ -159,6 +159,14 @@ static func price(id: String) -> int:
 	return int(get_def(id).get("price", 5))
 
 
+static func rarity(id: String) -> String:
+	if is_permanent(id) or id == "combine_card" or id == "div_op_item" or id == "digit_dagger":
+		return "rare"
+	if id == "minus_op_item" or id == "iron_shield" or id == "bitter_coffee":
+		return "uncommon"
+	return "common"
+
+
 ## Harga item, dengan kenaikan opsional untuk item yang memiliki "price_growth".
 static func price_for(id: String, gs: GameState) -> int:
 	var d := get_def(id)

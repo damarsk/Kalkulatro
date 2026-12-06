@@ -48,10 +48,10 @@ func set_item(id: String) -> void:
 
 func _fit_name() -> void:
 	var font := item_name.get_theme_font("font")
-	var size := item_name.get_theme_font_size("font_size")
+	var font_size := item_name.get_theme_font_size("font_size")
 	var limit := item_name.size.x
-	while size > 8 and font.get_string_size(
-		item_name.text, HORIZONTAL_ALIGNMENT_LEFT, -1, size
+	while font_size > 8 and font.get_string_size(
+		item_name.text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size
 	).x > limit:
-		size -= 1
-	item_name.add_theme_font_size_override("font_size", size)
+		font_size -= 1
+	item_name.add_theme_font_size_override("font_size", font_size)

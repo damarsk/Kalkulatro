@@ -428,10 +428,10 @@ func _update_input() -> void:
 	var text := ""
 	var color := INK
 	var font: Font = FONT_PIXEL
-	var size := 30
+	var font_size := 30
 	if gs.debuff_active():
 		font = FONT_SEMI
-		size = 24
+		font_size = 24
 		if gs.debuff_cards.is_empty():
 			text = "Pilih angka untuk debuff %s" % gs.debuff_op
 		else:
@@ -439,7 +439,7 @@ func _update_input() -> void:
 		color = DARK_RED
 	elif gs.tokens.is_empty():
 		font = FONT_REG
-		size = 20
+		font_size = 20
 		text = "Pilih Angka"
 		color = PINK
 	else:
@@ -448,7 +448,7 @@ func _update_input() -> void:
 	expression.text = text
 	expression.add_theme_font_override("font", font)
 	expression.add_theme_color_override("font_color", color)
-	_fit_label(expression, text, size, 12, 470.0)
+	_fit_label(expression, text, font_size, 12, 470.0)
 
 	preview_value.text = _preview_value()
 	_fit_label(preview_value, preview_value.text, 32, 12, 95.0)
@@ -549,7 +549,7 @@ func _update_cards() -> void:
 			card.visible = false
 			continue
 		card.visible = true
-		card.setup(i, int(gs.hand[i]))
+		card.setup(i, -1 if gs.boss_hide_cards else int(gs.hand[i]))
 		var rect: Rect2 = rects[i]
 		card.position = rect.position - card_layer.position
 		card.size = rect.size

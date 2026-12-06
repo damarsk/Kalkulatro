@@ -27,7 +27,7 @@ var all_operators: Array[String] = ["+", "×"]
 var base_operators: Array[String] = ["+", "+"]
 
 # ---------- STATUS RUN ----------
-var coins := 0
+var coins := 999999
 var deck: Array[int] = []         # SEMUA kartu milik pemain (bertambah lewat shop)
 var extra_ops := {}               # operator dari shop, SEKALI PAKAI. contoh {"×": 1, "%": 2}
 var items: Array[String] = []     # item consumable yang dimiliki (bisa menumpuk)
@@ -54,6 +54,11 @@ var tokens: Array = []            # ekspresi saat ini
 var debuff_op := ""               # "" = tidak sedang debuff; "-" / "÷" = lagi pilih angka
 var debuff_cards: Array[int] = [] # indeks kartu di tangan yang dipilih untuk debuff
 var debuff_item_id := ""          # item yang HABIS kalau debuff-nya jadi dipakai
+var boss_class := 0
+var boss_is_last := false
+var boss_parity := -1 # -1 bebas, 0 genap, 1 ganjil
+var boss_value_penalty := 0.8
+var boss_hide_cards := false
 
 
 # =====================================================
@@ -61,7 +66,7 @@ var debuff_item_id := ""          # item yang HABIS kalau debuff-nya jadi dipaka
 # =====================================================
 ## Dipanggil saat pemain menekan MULAI. Deck default: angka 0-9 masing-masing 1 kartu.
 func new_run() -> void:
-	coins = 0
+	coins = 999999
 	extra_ops = {}
 	items.clear()
 	permanent_items.clear()
@@ -232,6 +237,10 @@ func start_round(new_target: int, bonus_plays: int = 0) -> void:
 	debuff_cards.clear()
 	debuff_item_id = ""
 	round_active = true
+	boss_parity = -1
+	boss_hide_cards = boss_is_last or boss_class == 3
+	if boss_class == 2 or boss_is_last:
+		boss_parity = randi_range(0, 1)
 	_draw_hand()
 	state_changed.emit()
 
@@ -364,6 +373,8 @@ func debuff_active() -> bool:
 func debuff_toggle_card(idx: int) -> void:
 	if debuff_op == "" or idx < 0 or idx >= hand.size():
 		return
+	if boss_parity >= 0 and hand[idx] % 2 != boss_parity:
+		return
 	if debuff_cards.has(idx):
 		debuff_cards.erase(idx)
 	elif debuff_cards.size() < max_digits:
@@ -428,6 +439,8 @@ func apply_debuff() -> Dictionary:
 
 func add_number(idx: int) -> void:
 	if idx < 0 or idx >= hand.size() or used[idx]:
+		return
+	if boss_parity >= 0 and hand[idx] % 2 != boss_parity:
 		return
 	# Kartu bertumpuk jadi satu bilangan (1 lalu 2 -> 12), dibatasi max_digits
 	var n := _trailing_digits()
@@ -610,7 +623,7 @@ func _fibonacci_bonus(parts: Array) -> int:
 	const FIBONACCI_VALUES: Array[int] = [0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144]
 	var bonus := 0
 	# Periksa maksimal dua pasangan terakhir; pasangan valid paling kanan yang dipilih.
-	var pair_count := maxi(0, int((parts.size() - 1) / 2))
+	var pair_count := maxi(0, floori(float(parts.size() - 1) / 2.0))
 	var first_pair := maxi(0, pair_count - 2) * 2
 	for i in range(first_pair, parts.size() - 2, 2):
 		if String(parts[i + 1]) != "+":
@@ -632,6 +645,8 @@ func play() -> Dictionary:
 		return res
 
 	var gained := roundi(res["value"])   # skor = hasil ekspresi
+	if boss_class == 1 or boss_is_last:
+		gained = roundi(float(gained) * boss_value_penalty)
 
 	total_score = maxi(0, total_score + gained)   # skor tidak pernah minus
 	plays_left -= 1

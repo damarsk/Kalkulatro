@@ -92,9 +92,11 @@ func _ready() -> void:
 	menu_panel.connect("quit_pressed", _on_quit_pressed)
 	menu_panel.connect("guide_pressed", _open_guide)
 	menu_panel.connect("page_closed", _on_menu_page_closed)
-	class_panel = _make_overlay("Selamat kamu telah naik kelas !!!", "LANJUT KE SHOP", _open_shop)
+	class_panel = $LevelUpScreen
+	(class_panel.get_node("AdvanceButton") as Button).pressed.connect(_open_shop)
 	end_panel = _make_overlay("SELAMAT! Last Boss kalah, kamu LULUS!", "KEMBALI KE MENU", show_menu)
-	lose_panel = _make_overlay("GAME OVER", "KEMBALI KE MENU", show_menu)
+	lose_panel = $GameOverScreen
+	(lose_panel.get_node("BackButton") as Button).pressed.connect(show_menu)
 	_build_shop()
 	_build_deck_view()
 	_build_guide()
@@ -127,13 +129,13 @@ func _build_stages() -> void:
 				"class": c + 1,
 				"kind": "boss" if is_boss else "npc",
 				"number": s + 1,
-				"target": _round_target(class_boss_targets[c] * stage_multipliers[s] * target_scale),
+				"target": _round_target(class_boss_targets[c] * stage_multipliers[s] * target_scale * (1.35 if is_boss and c == 3 else 1.0)),
 			})
 	stages.append({
 		"class": class_boss_targets.size(),
 		"kind": "last",
 		"number": 1,
-		"target": _round_target(last_boss_target * target_scale),
+		"target": _round_target(last_boss_target * target_scale * 1.25),
 	})
 
 
@@ -237,8 +239,20 @@ func _reset_run_state() -> void:
 func _begin_stage() -> void:
 	busy = false
 	var s: Dictionary = stages[stage_index]
+	gs.boss_class = int(s.get("class", 0)) if s.get("kind", "") == "boss" else 0
+	gs.boss_is_last = s.get("kind", "") == "last"
 	gs.start_round(s["target"])
-	if gs.banked_plays > 0:
+	if gs.boss_is_last:
+		_set_message("LAST BOSS: skor -20%, hanya angka %s, kartu tersembunyi." % ["genap" if gs.boss_parity == 0 else "ganjil"])
+	elif gs.boss_class == 1:
+		_set_message("ROWAN: semua skor hitungan berkurang 20%.")
+	elif gs.boss_class == 2:
+		_set_message("LINDA: gunakan hanya angka %s." % ["genap" if gs.boss_parity == 0 else "ganjil"])
+	elif gs.boss_class == 3:
+		_set_message("MR DOOFUS: kartu angka tersembunyi sebagai ?.")
+	elif gs.boss_class == 4:
+		_set_message("MR RECTANGLE: target boss lebih tinggi.")
+	elif gs.banked_plays > 0:
 		_set_message("Kesempatan main TERSIMPAN: +%d (tidak hangus, dipakai kapan saja)." % gs.banked_plays)
 	else:
 		_set_message("")
@@ -376,8 +390,6 @@ func _on_round_won() -> void:
 
 	if s["kind"] == "boss":
 		# Boss kelas kalah -> layar naik kelas -> shop
-		var title := class_panel.get_meta("title") as Label
-		title.text = "Selamat kamu telah naik kelas !!!\n(Kelas %d selesai)" % s["class"]
 		_hide_all()
 		class_panel.visible = true
 	else:
@@ -433,34 +445,66 @@ func _on_refresh_shop() -> void:
 
 func _generate_offers() -> void:
 	shop_offers.clear()
-	# Pack: 3 kartu ungu di baris paling atas.
 	for i in shop_card_offers:
 		shop_offers.append({"kind": "pack", "price": card_price, "sold": false})
-	# Operator + dan × selalu ada (dua tile kiri pada baris Operand).
-	shop_offers.append({"kind": "op", "op": "×", "price": op_price, "sold": false})
-	shop_offers.append({"kind": "op", "op": "+", "price": op_price, "sold": false})
-	# Debuff operand ÷ dan − tampil sebagai dua tile kanan pada baris Operand.
-	# Keduanya item sekali pakai, jadi ditangani sama seperti item consumable.
-	shop_offers.append({"kind": "item", "id": "div_op_item",
-		"price": Items.price_for("div_op_item", gs), "sold": false})
-	shop_offers.append({"kind": "item", "id": "minus_op_item",
-		"price": Items.price_for("minus_op_item", gs), "sold": false})
-	# Item konsumabel lain di kartu teal tinggi: Combine Card + sisanya acak.
-	# Debuff ÷ dan − sudah masuk baris Operand, jadi tidak diulang di sini.
+	# Keempat slot operand diundi setiap kunjungan; operator bisa muncul berulang.
+	var op_pool: Array[Dictionary] = [
+		{"kind":"op", "op":"+", "rarity":"common"},
+		{"kind":"op", "op":"×", "rarity":"rare"},
+		{"kind":"item", "id":"minus_op_item", "rarity":"uncommon"},
+		{"kind":"item", "id":"div_op_item", "rarity":"rare"},
+	]
+	for offer in _weighted_shop_draw(op_pool, 4, true):
+		offer["price"] = op_price if offer["kind"] == "op" else Items.price_for(String(offer["id"]), gs)
+		offer["sold"] = false
+		shop_offers.append(offer)
 	var item_pool: Array[String] = Items.ids()
 	item_pool.erase("minus_op_item")
 	item_pool.erase("div_op_item")
-	item_pool.shuffle()
-	var chosen_items: Array[String] = []
-	if always_offer_combine_card and shop_item_offers > 0 and item_pool.has("combine_card"):
-		chosen_items.append("combine_card")     # item kunci, jangan sampai tidak muncul
-		item_pool.erase("combine_card")
-	for i in mini(shop_item_offers - chosen_items.size(), item_pool.size()):
-		chosen_items.append(item_pool[i])
-	for iid in chosen_items:
-		shop_offers.append({"kind": "item", "id": iid, "price": Items.price_for(iid, gs), "sold": false})
-	shop_offers.append({"kind": "hand", "price": hand_slot_price, "sold": false})
-	shop_offers.append({"kind": "reroll", "price": reroll_price, "sold": false})
+	var weighted_items: Array[Dictionary] = []
+	for iid in item_pool:
+		weighted_items.append({"kind":"item", "id":iid, "rarity":Items.rarity(iid)})
+	weighted_items.append({"kind":"hand", "rarity":"common"})
+	weighted_items.append({"kind":"reroll", "rarity":"common"})
+	for offer in _weighted_shop_draw(weighted_items, shop_item_offers + 2):
+		if offer["kind"] == "hand":
+			offer["price"] = hand_slot_price
+		elif offer["kind"] == "reroll":
+			offer["price"] = reroll_price
+		else:
+			var selected_id := String(offer["id"])
+			offer["price"] = Items.price_for(selected_id, gs)
+		offer["sold"] = false
+		shop_offers.append(offer)
+
+
+func _weighted_shop_draw(pool: Array[Dictionary], amount: int,
+		allow_duplicates: bool = false) -> Array[Dictionary]:
+	var remaining := pool.duplicate(true)
+	var picked: Array[Dictionary] = []
+	var weights := {"common": 7, "uncommon": 3, "rare": 1}
+	for _i in amount:
+		var candidates := pool if allow_duplicates else remaining
+		var total := 0
+		for entry in candidates:
+			total += _shop_offer_weight(entry, weights)
+		var roll := randi_range(1, maxi(1, total))
+		for j in candidates.size():
+			roll -= _shop_offer_weight(candidates[j], weights)
+			if roll <= 0:
+				picked.append(candidates[j].duplicate(true))
+				if not allow_duplicates:
+					remaining.remove_at(j)
+				break
+	return picked
+
+
+func _shop_offer_weight(offer: Dictionary, rarity_weights: Dictionary) -> int:
+	if String(offer.get("id", "")) == "div_op_item":
+		return 1
+	if String(offer.get("op", "")) == String.chr(0x00D7):
+		return 2
+	return int(rarity_weights.get(String(offer.get("rarity", "common")), 1))
 
 
 func _render_shop() -> void:
@@ -499,12 +543,6 @@ func _build_shop_model() -> Dictionary:
 				items.append(_item_model(o, i, ""))
 			"reroll":
 				items.append(_item_model(o, i, ""))
-
-	# Urutkan tile operand sesuai referensi: +, ×, ÷, −
-	var order := {"+": 0, "×": 1, "÷": 2, "−": 3}
-	operands.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
-		return int(order.get(String(a.get("glyph", "")), 9)) \
-			< int(order.get(String(b.get("glyph", "")), 9)))
 
 	return {
 		"coins": gs.coins,

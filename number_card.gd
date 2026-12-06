@@ -30,9 +30,19 @@ const SELECT_COLOR := Color(1.0, 0.88, 0.25)
 var index := 0
 var digit := 0
 var _hover := false
+var unknown_label: Label
 
 
 func _ready() -> void:
+	unknown_label = Label.new()
+	unknown_label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	unknown_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	unknown_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	unknown_label.add_theme_font_size_override("font_size", 54)
+	unknown_label.add_theme_color_override("font_color", Color.WHITE)
+	unknown_label.text = "?"
+	unknown_label.visible = false
+	add_child(unknown_label)
 	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	focus_mode = Control.FOCUS_NONE
 	pressed.connect(_on_pressed)
@@ -48,6 +58,10 @@ func setup(new_index: int, new_digit: int) -> void:
 
 
 func set_digit(new_digit: int) -> void:
+	unknown_label.visible = new_digit < 0
+	if new_digit < 0:
+		texture_normal = null
+		return
 	digit = clampi(new_digit, 0, 9)
 	var atlas := AtlasTexture.new()
 	atlas.atlas = DIGITS[digit]

@@ -1,10 +1,10 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bmctlgkabstnr"]
 
-[ext_resource type="Script" path="res://use_slot.gd" id="1_0204p"]
-[ext_resource type="Texture2D" path="res://assets/1x Pakai item.png" id="2_4ginp"]
-[ext_resource type="FontFile" path="res://assets/fonts/ApexMk3-Medium.otf" id="3_6d1xf"]
-[ext_resource type="FontFile" path="res://assets/fonts/Poppins-SemiBold.ttf" id="4_wqucb"]
-[ext_resource type="FontFile" path="res://assets/fonts/Poppins-Regular.ttf" id="5_nrcbw"]
+[ext_resource type="Script" uid="uid://bd0go2636com4" path="res://use_slot.gd" id="1_0204p"]
+[ext_resource type="Texture2D" uid="uid://dxr4rsdcdhe81" path="res://assets/1x Pakai item.png" id="2_4ginp"]
+[ext_resource type="FontFile" uid="uid://vgrtleyo0jmx" path="res://assets/fonts/ApexMk3-Medium.otf" id="3_6d1xf"]
+[ext_resource type="FontFile" uid="uid://bx2mp6tsu2btb" path="res://assets/fonts/Poppins-SemiBold.ttf" id="4_wqucb"]
+[ext_resource type="FontFile" uid="uid://t1akhg1r0xad" path="res://assets/fonts/Poppins-Regular.ttf" id="5_nrcbw"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_itc6a"]
 bg_color = Color(0, 0, 0, 0.38)
@@ -81,9 +81,9 @@ layout_mode = 0
 offset_top = 55.0
 offset_right = 130.0
 offset_bottom = 79.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("3_6d1xf")
 theme_override_font_sizes/font_size = 12
-theme_override_colors/font_color = Color(1, 1, 1, 1)
 text = "KOSONG"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -103,9 +103,9 @@ offset_left = 14.0
 offset_top = 10.0
 offset_right = 90.0
 offset_bottom = 38.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("4_wqucb")
 theme_override_font_sizes/font_size = 11
-theme_override_colors/font_color = Color(1, 1, 1, 1)
 vertical_alignment = 1
 clip_text = true
 
@@ -123,9 +123,9 @@ unique_name_in_owner = true
 layout_mode = 0
 offset_right = 20.0
 offset_bottom = 23.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("3_6d1xf")
 theme_override_font_sizes/font_size = 7
-theme_override_colors/font_color = Color(1, 1, 1, 1)
 text = "x1"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -137,9 +137,9 @@ offset_left = 12.0
 offset_top = 45.0
 offset_right = 120.0
 offset_bottom = 95.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("5_nrcbw")
 theme_override_font_sizes/font_size = 10
-theme_override_colors/font_color = Color(1, 1, 1, 1)
 autowrap_mode = 3
 clip_text = true
 max_lines_visible = 3
@@ -151,15 +151,15 @@ offset_left = 30.0
 offset_top = 111.0
 offset_right = 100.0
 offset_bottom = 132.0
-theme_override_styles/normal = SubResource("StyleBoxFlat_jbjn3")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_ufo7p")
-theme_override_styles/hover = SubResource("StyleBoxFlat_wpcps")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_wo66s")
-theme_override_styles/focus = SubResource("StyleBoxFlat_1cwdm")
 theme_override_colors/font_color = Color(0.5803922, 0.007843138, 0.6117647, 1)
 theme_override_colors/font_pressed_color = Color(0.5803922, 0.007843138, 0.6117647, 1)
 theme_override_colors/font_hover_color = Color(0.5803922, 0.007843138, 0.6117647, 1)
 theme_override_colors/font_disabled_color = Color(1, 1, 1, 0.7)
 theme_override_fonts/font = ExtResource("3_6d1xf")
 theme_override_font_sizes/font_size = 9
+theme_override_styles/normal = SubResource("StyleBoxFlat_jbjn3")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ufo7p")
+theme_override_styles/hover = SubResource("StyleBoxFlat_wpcps")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_wo66s")
+theme_override_styles/focus = SubResource("StyleBoxFlat_1cwdm")
 text = "PAKAI"
