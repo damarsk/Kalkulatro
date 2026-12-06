@@ -1,4 +1,4 @@
-﻿class_name Items
+class_name Items
 extends RefCounted
 ## Katalog ITEM (consumable / sekali pakai).
 ##
@@ -250,4 +250,3 @@ static func _apply_effect(d: Dictionary, gs: GameState) -> Dictionary:
 				item_name(String(d["id"])), n]}
 		_:
 			return {"ok": false, "text": "Efek item tidak dikenal."}
-

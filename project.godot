@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="bluePrintBalatroKatanya"
+config/name="Kalkulatro"
 run/main_scene="uid://b0liyyvnsuwso"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
@@ -22,7 +22,6 @@ window/size/viewport_height=1200
 window/size/window_width_override=1280
 window/size/window_height_override=960
 window/stretch/mode="canvas_items"
-window/stretch/aspect="keep"
 
 [physics]
 

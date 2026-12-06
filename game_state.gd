@@ -176,6 +176,15 @@ func has_permanent_item(id: String) -> bool:
 	return permanent_items.has(id)
 
 
+func remove_permanent_item(id: String) -> bool:
+	var i := permanent_items.find(id)
+	if i < 0:
+		return false
+	permanent_items.remove_at(i)
+	state_changed.emit()
+	return true
+
+
 ## Catat berapa kali sebuah item sudah dipakai (dipakai untuk harga yang naik,
 ## mis. Combine Card makin mahal tiap kali dipakai).
 func note_item_used(id: String) -> void:

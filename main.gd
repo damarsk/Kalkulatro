@@ -79,7 +79,7 @@ var op_box: HBoxContainer
 var op_buttons := {}
 var reroll_btn: Button
 var play_btn: Button
-var item_box: HBoxContainer       # bar item consumable di layar permainan
+var item_box: VBoxContainer      # katalog item di sisi layar permainan
 
 var shop_coin_label: Label
 var shop_deck_label: Label
@@ -547,6 +547,21 @@ func _on_buy(i: int) -> void:
 	_render_shop()
 
 
+func _sell_value(id: String) -> int:
+	return maxi(1, int(ceil(float(Items.price(id)) / 2.0)))
+
+
+func _on_sell_item(id: String, permanent: bool = false) -> void:
+	if busy or not gs.round_active or gs.debuff_active():
+		return
+	var removed := gs.remove_permanent_item(id) if permanent else gs.remove_item(id)
+	if not removed:
+		return
+	gs.add_coins(_sell_value(id))
+	_render_shop()
+	_refresh()
+
+
 # =====================================================
 #  LIHAT DECK
 # =====================================================
@@ -784,9 +799,34 @@ func _build_ui() -> void:
 	game_ui.add_theme_constant_override("margin_top", 30)
 	game_ui.add_theme_constant_override("margin_bottom", 30)
 
+	var columns := HBoxContainer.new()
+	columns.add_theme_constant_override("separation", 22)
+	game_ui.add_child(columns)
 	var vbox := VBoxContainer.new()
+	vbox.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	vbox.add_theme_constant_override("separation", 14)
-	game_ui.add_child(vbox)
+	columns.add_child(vbox)
+	var item_side := PanelContainer.new()
+	item_side.custom_minimum_size.x = 300
+	item_side.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	columns.add_child(item_side)
+	var item_scroll := ScrollContainer.new()
+	item_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	item_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	item_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	item_side.add_child(item_scroll)
+	var item_content := VBoxContainer.new()
+	item_content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	item_content.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	item_content.add_theme_constant_override("separation", 8)
+	item_scroll.add_child(item_content)
+	var item_title := Label.new()
+	item_title.text = "KATALOG ITEM"
+	item_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	item_content.add_child(item_title)
+	item_box = VBoxContainer.new()
+	item_box.add_theme_constant_override("separation", 8)
+	item_content.add_child(item_box)
 
 	boss_label = Label.new()
 	score_label = Label.new()
@@ -839,15 +879,6 @@ func _build_ui() -> void:
 	play_btn.text = "MULAI HITUNG ="
 	play_btn.pressed.connect(_on_play_pressed)
 	actions.add_child(play_btn)
-
-	# Bar ITEM (consumable): 1 tombol per item yang dimiliki. Dipakai sekali -> habis.
-	var item_title := Label.new()
-	item_title.text = "Item (sekali pakai):"
-	vbox.add_child(item_title)
-
-	item_box = HBoxContainer.new()
-	item_box.add_theme_constant_override("separation", 10)
-	vbox.add_child(item_box)
 
 	# Tombol di field: buka shop & lihat deck
 	var field_btns := HBoxContainer.new()
@@ -930,41 +961,80 @@ func _refresh() -> void:
 		item_box.remove_child(c)
 		c.queue_free()
 	if in_debuff:
-		# Mode debuff: angka sudah dipilih, tinggal PAKAI (atau BATAL).
-		var info := Label.new()
-		info.text = "Debuff %s" % gs.debuff_label()
-		info.add_theme_color_override("font_color", Color(1.0, 0.85, 0.2))
-		item_box.add_child(info)
-
+		var active_card := _new_item_card("Debuff %s" % gs.debuff_label())
+		var active_row := HBoxContainer.new()
+		active_card.add_child(active_row)
 		var use_btn := Button.new()
-		use_btn.text = "PAKAI %s" % gs.debuff_label()
-		use_btn.custom_minimum_size = Vector2(170, 44)
+		use_btn.text = "PAKAI"
+		use_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		use_btn.disabled = busy or not gs.round_active or gs.debuff_cards.is_empty()
 		use_btn.pressed.connect(_on_apply_debuff)
-		item_box.add_child(use_btn)
-
+		active_row.add_child(use_btn)
 		var cancel_btn := Button.new()
 		cancel_btn.text = "BATAL"
-		cancel_btn.custom_minimum_size = Vector2(110, 44)
+		cancel_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		cancel_btn.disabled = busy or not gs.round_active
 		cancel_btn.pressed.connect(gs.debuff_cancel)
-		item_box.add_child(cancel_btn)
-	elif gs.items.is_empty():
+		active_row.add_child(cancel_btn)
+	if gs.items.is_empty() and gs.permanent_items.is_empty():
 		var none := Label.new()
-		none.text = "(belum punya item - beli di SHOP)"
+		none.text = "Belum ada item. Beli di SHOP."
+		none.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		item_box.add_child(none)
-	else:
-		var counts := {}
-		for id in gs.items:
-			counts[id] = int(counts.get(id, 0)) + 1
-		var keys: Array = counts.keys()
-		keys.sort()
-		for id in keys:
-			var iid := String(id)
-			var b := Button.new()
-			b.text = "Pakai %s x%d" % [Items.item_name(iid), int(counts[id])]
-			b.tooltip_text = "%s\n%s" % [Items.polarity_label(iid), String(Items.get_def(iid)["desc"])]
-			b.custom_minimum_size = Vector2(190, 44)
-			b.disabled = busy or not gs.round_active
-			b.pressed.connect(_on_use_item.bind(iid))
-			item_box.add_child(b)
+	var counts := {}
+	for id in gs.items:
+		counts[id] = int(counts.get(id, 0)) + 1
+	var keys: Array = counts.keys()
+	keys.sort()
+	for id in keys:
+		var iid := String(id)
+		var desc := String(Items.get_def(iid).get("desc", ""))
+		var card := _new_item_card("%s x%d" % [Items.item_name(iid), int(counts[id])], desc)
+		var row := HBoxContainer.new()
+		card.add_child(row)
+		var use_item_btn := Button.new()
+		use_item_btn.text = "Pakai"
+		use_item_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		use_item_btn.disabled = in_debuff or busy or not gs.round_active
+		use_item_btn.pressed.connect(_on_use_item.bind(iid))
+		row.add_child(use_item_btn)
+		var sell_btn := Button.new()
+		sell_btn.text = "Jual 1\n%d koin" % _sell_value(iid)
+		sell_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		sell_btn.disabled = in_debuff or busy or not gs.round_active
+		sell_btn.pressed.connect(_on_sell_item.bind(iid, false))
+		row.add_child(sell_btn)
+	for permanent_id in gs.permanent_items:
+		var permanent_card := _new_item_card(
+			Items.item_name(permanent_id),
+			String(Items.get_def(permanent_id).get("desc", ""))
+		)
+		var permanent_row := HBoxContainer.new()
+		permanent_card.add_child(permanent_row)
+		var passive_label := Label.new()
+		passive_label.text = "Aktif"
+		passive_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		passive_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		permanent_row.add_child(passive_label)
+		var sell_permanent_btn := Button.new()
+		sell_permanent_btn.text = "Jual\n%d koin" % _sell_value(permanent_id)
+		sell_permanent_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		sell_permanent_btn.disabled = in_debuff or busy or not gs.round_active
+		sell_permanent_btn.pressed.connect(_on_sell_item.bind(permanent_id, true))
+		permanent_row.add_child(sell_permanent_btn)
+
+
+func _new_item_card(item_name: String, description: String = "") -> VBoxContainer:
+	var panel := PanelContainer.new()
+	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	panel.tooltip_text = description
+	item_box.add_child(panel)
+	var content := VBoxContainer.new()
+	content.add_theme_constant_override("separation", 5)
+	panel.add_child(content)
+	var title := Label.new()
+	title.text = item_name
+	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	content.add_child(title)
+	return content
