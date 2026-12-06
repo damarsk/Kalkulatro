@@ -239,6 +239,10 @@ func _reset_run_state() -> void:
 func _begin_stage() -> void:
 	busy = false
 	var s: Dictionary = stages[stage_index]
+	game_ui.set_stage_character(
+		String(s.get("kind", "npc")),
+		int(s.get("class", 0))
+	)
 	gs.boss_class = int(s.get("class", 0)) if s.get("kind", "") == "boss" else 0
 	gs.boss_is_last = s.get("kind", "") == "last"
 	gs.start_round(s["target"])

@@ -27,7 +27,7 @@ var all_operators: Array[String] = ["+", "×"]
 var base_operators: Array[String] = ["+", "+"]
 
 # ---------- STATUS RUN ----------
-var coins := 999999
+var coins := 0
 var deck: Array[int] = []         # SEMUA kartu milik pemain (bertambah lewat shop)
 var extra_ops := {}               # operator dari shop, SEKALI PAKAI. contoh {"×": 1, "%": 2}
 var items: Array[String] = []     # item consumable yang dimiliki (bisa menumpuk)
@@ -66,7 +66,7 @@ var boss_hide_cards := false
 # =====================================================
 ## Dipanggil saat pemain menekan MULAI. Deck default: angka 0-9 masing-masing 1 kartu.
 func new_run() -> void:
-	coins = 999999
+	coins = 0
 	extra_ops = {}
 	items.clear()
 	permanent_items.clear()

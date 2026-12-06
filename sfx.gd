@@ -15,7 +15,7 @@ extends Node
 ## (mis. region di shop_screen.gd) harus memanggil Sfx.play_click() manual.
 
 ## Ganti path ini dengan suara klik yang lebih pendek kalau sudah ada.
-const CLICK := preload("res://audio/sfx/angry-birds-laugh.mp3")
+const CLICK := preload("res://audio/sfx/click.wav")
 
 ## Daftar semua sfx proyek. Tambah entri baru di sini.
 const SFX := {

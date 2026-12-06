@@ -21,11 +21,19 @@ signal home_requested
 
 const CARD_SCENE := preload("res://number_card.tscn")
 const PAUSE_POPUP_SCENE := preload("res://pause_popup.tscn")
+const NPC_TEXTURES: Array[Texture2D] = [
+	preload("res://assets/NPC.png"),
+	preload("res://assets/NPC-2.png"),
+]
+const BOSS_I_TEXTURE := preload("res://assets/boss.png")
+const BOSS_II_TEXTURE := preload("res://assets/boss-2.png")
+const LAST_BOSS_TEXTURE := preload("res://assets/last_boss.png")
+const BOSS_III_TINT := Color("#78e6ff")
+const BOSS_IV_TINT := Color("#ffd27a")
 
 const FONT_PIXEL := preload("res://assets/fonts/ApexMk3-Medium.otf")
 const FONT_BOLD := preload("res://assets/fonts/Poppins-Bold.ttf")
 const FONT_SEMI := preload("res://assets/fonts/Poppins-SemiBold.ttf")
-const FONT_REG := preload("res://assets/fonts/Poppins-Regular.ttf")
 
 const DARK_RED := Color("5c0000")
 const INK := Color("5c0000")
@@ -43,6 +51,10 @@ var _view: Dictionary = {}
 var _message := ""
 var _paused := false
 var _page := 0
+var _default_character_texture: Texture2D
+var _boss_i_portrait: AtlasTexture
+var _boss_ii_portrait: AtlasTexture
+var _last_boss_portrait: AtlasTexture
 
 var _perm_nodes: Array[PermanentSlot] = []
 var _use_nodes: Array[UseSlot] = []
@@ -54,6 +66,7 @@ var _card_nodes: Array[NumberCard] = []
 @onready var boss_pill: Label = %BossPill
 @onready var boss_name: Label = %BossName
 @onready var target_value: Label = %TargetValue
+@onready var character: TextureRect = $Character
 
 # ---------- panel input ----------
 @onready var expression: Label = %Expression
@@ -112,6 +125,10 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	focus_mode = Control.FOCUS_ALL
 
+	_default_character_texture = character.texture
+	_boss_i_portrait = _make_boss_portrait(BOSS_I_TEXTURE)
+	_boss_ii_portrait = _make_boss_portrait(BOSS_II_TEXTURE)
+	_last_boss_portrait = _make_boss_portrait(LAST_BOSS_TEXTURE)
 	_apply_reference_fonts()
 
 	for i in perm_slots.get_child_count():
@@ -170,6 +187,37 @@ func set_state(state: GameState) -> void:
 func set_view(view: Dictionary) -> void:
 	_view = view
 	_refresh_nodes()
+
+
+## Pilih potret dan filter warna sesuai jenis stage.
+func set_stage_character(kind: String, boss_class: int = 0) -> void:
+	character.modulate = Color.WHITE
+	if kind == "npc":
+		character.texture = NPC_TEXTURES.pick_random()
+	elif kind == "boss" and boss_class == 1:
+		character.texture = _boss_i_portrait
+	elif kind == "boss" and boss_class == 2:
+		character.texture = _boss_ii_portrait
+	elif kind == "boss" and boss_class == 3:
+		character.texture = _boss_ii_portrait
+		character.modulate = BOSS_III_TINT
+	elif kind == "boss" and boss_class == 4:
+		character.texture = _boss_ii_portrait
+		character.modulate = BOSS_IV_TINT
+	elif kind == "last":
+		character.texture = _last_boss_portrait
+	else:
+		character.texture = _default_character_texture
+
+
+func _make_boss_portrait(source: Texture2D) -> AtlasTexture:
+	# Gambar boss berupa portrait panjang; ambil bagian atas berbentuk kotak
+	# agar proporsinya cocok dengan frame karakter di layar game.
+	var portrait := AtlasTexture.new()
+	portrait.atlas = source
+	var side := minf(source.get_width(), source.get_height())
+	portrait.region = Rect2(0, 0, side, side)
+	return portrait
 
 
 func set_message(text: String) -> void:
@@ -398,6 +446,8 @@ func _refresh_nodes() -> void:
 	_update_cards()
 	_update_boss_panel()
 	pause_overlay.visible = _paused
+	if _paused:
+		pause_overlay.move_to_front()
 
 
 func _update_score() -> void:
@@ -428,7 +478,7 @@ func _update_input() -> void:
 	var text := ""
 	var color := INK
 	var font: Font = FONT_PIXEL
-	var font_size := 30
+	var font_size := 27
 	if gs.debuff_active():
 		font = FONT_SEMI
 		font_size = 24
@@ -438,8 +488,6 @@ func _update_input() -> void:
 			text = "Debuff %s%s  -  tekan PAKAI" % [gs.debuff_op, gs.debuff_value()]
 		color = DARK_RED
 	elif gs.tokens.is_empty():
-		font = FONT_REG
-		font_size = 20
 		text = "Pilih Angka"
 		color = PINK
 	else:

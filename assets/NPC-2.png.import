@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ca42u1008nmcv"
-path="res://.godot/imported/SNAIL-NPC.png-275c1f878780e3efa4ca3282835aaa7e.ctex"
+uid="uid://kwt4j0rfxud2"
+path="res://.godot/imported/NPC-2.png-78f7afddbe1f58ed4f6a5a75d81118f1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/SNAIL-NPC.png"
-dest_files=["res://.godot/imported/SNAIL-NPC.png-275c1f878780e3efa4ca3282835aaa7e.ctex"]
+source_file="res://assets/NPC-2.png"
+dest_files=["res://.godot/imported/NPC-2.png-78f7afddbe1f58ed4f6a5a75d81118f1.ctex"]
 
 [params]
 
