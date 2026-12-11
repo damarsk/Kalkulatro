@@ -1,10 +1,10 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://ejlw0bnk6g1f"]
 
-[ext_resource type="Script" path="res://permanent_slot.gd" id="1_kq3so"]
-[ext_resource type="Texture2D" path="res://assets/Item permanen kolom.png" id="2_mj5xs"]
-[ext_resource type="FontFile" path="res://assets/fonts/ApexMk3-Medium.otf" id="3_qlbjo"]
-[ext_resource type="FontFile" path="res://assets/fonts/Poppins-SemiBold.ttf" id="4_a55fk"]
-[ext_resource type="FontFile" path="res://assets/fonts/Poppins-Regular.ttf" id="5_c58mi"]
+[ext_resource type="Script" uid="uid://drh253415pcwo" path="res://permanent_slot.gd" id="1_kq3so"]
+[ext_resource type="Texture2D" uid="uid://c6wbe7js73iue" path="res://assets/Item permanen kolom.png" id="2_mj5xs"]
+[ext_resource type="FontFile" uid="uid://vgrtleyo0jmx" path="res://assets/fonts/ApexMk3-Medium.otf" id="3_qlbjo"]
+[ext_resource type="FontFile" uid="uid://bx2mp6tsu2btb" path="res://assets/fonts/Poppins-SemiBold.ttf" id="4_a55fk"]
+[ext_resource type="FontFile" uid="uid://t1akhg1r0xad" path="res://assets/fonts/Poppins-Regular.ttf" id="5_c58mi"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_66rwg"]
 bg_color = Color(0, 0, 0, 0.38)
@@ -57,9 +57,9 @@ layout_mode = 0
 offset_top = 38.0
 offset_right = 200.0
 offset_bottom = 62.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("3_qlbjo")
 theme_override_font_sizes/font_size = 12
-theme_override_colors/font_color = Color(1, 1, 1, 1)
 text = "KOSONG"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -99,9 +99,9 @@ offset_left = 75.0
 offset_top = 22.0
 offset_right = 190.0
 offset_bottom = 45.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("4_a55fk")
 theme_override_font_sizes/font_size = 14
-theme_override_colors/font_color = Color(1, 1, 1, 1)
 vertical_alignment = 1
 clip_text = true
 
@@ -112,9 +112,9 @@ offset_left = 75.0
 offset_top = 42.0
 offset_right = 190.0
 offset_bottom = 76.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("5_c58mi")
 theme_override_font_sizes/font_size = 10
-theme_override_colors/font_color = Color(1, 1, 1, 1)
 autowrap_mode = 3
 clip_text = true
 max_lines_visible = 2
@@ -134,9 +134,9 @@ offset_left = 39.0
 offset_top = 65.0
 offset_right = 159.0
 offset_bottom = 88.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("3_qlbjo")
 theme_override_font_sizes/font_size = 9
-theme_override_colors/font_color = Color(1, 1, 1, 1)
 text = "AKTIF"
 horizontal_alignment = 1
 vertical_alignment = 1
